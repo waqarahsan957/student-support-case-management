@@ -7,34 +7,32 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
 </head>
-<body>
-<div class="login-shell">
-  <section class="login-art">
-    <div class="brand"><img class="brand-logo" src="{{ url_for('static', filename='logo.svg') }}" alt="" width="46" height="46"><span class="brand-text">Student Support<small>Service Portal</small></span></div>
-    <div>
-      <h1>Support that is private, tracked and accountable.</h1>
-      <p>Submit a request, share evidence and talk to your support officer in one secure place.</p>
-      <ul>
-        <li>Only you and your assigned officer can see your case</li>
-        <li>Every access to your information is recorded</li>
-        <li>Evidence files are checked and stored securely</li>
-      </ul>
+<body class="login-page">
+  <header class="login-top">
+    <div class="login-top-inner">
+      <a class="brand login-brand" href="{{ url_for('auth.login') }}">
+        <img class="brand-logo" src="{{ url_for('static', filename='logo.svg') }}" alt="" width="36" height="36">
+        <span class="brand-text">Student Support<small>Service Portal</small></span>
+      </a>
+      <span class="login-top-tag">Secure sign-in</span>
     </div>
-    <div class="art-stats">
-      <div><b>3</b><span>Role-based workspaces</span></div>
-      <div><b>Audited</b><span>Every action recorded</span></div>
-      <div><b>scrypt</b><span>Salted password hashing</span></div>
+    <div class="login-accent-bar" aria-hidden="true"></div>
+  </header>
+
+  <main class="login-main">
+    <div class="login-intro">
+      <p class="eyebrow">University Student Support</p>
+      <h1>Sign in to manage your <span class="accent-mark">support cases</span></h1>
+      <p class="login-lead">Private requests, tracked messages and secure evidence in one place.</p>
     </div>
-  </section>
-  <section class="login-form">
-    <div class="login-box">
+
+    <div class="login-panel">
       {% with msgs = get_flashed_messages(with_categories=true) %}
         {% for category, text in msgs %}<div class="flash {{ category }}">{{ text }}</div>{% endfor %}
       {% endwith %}
-      <div class="card">
-        <img class="login-mark" src="{{ url_for('static', filename='logo.svg') }}" alt="" width="56" height="56">
-        <h1>Welcome back</h1>
-        <p class="muted">Sign in with your university account.</p>
+      <div class="card login-card">
+        <h2>Welcome back</h2>
+        <p class="muted">Use the account created for you by the administrator.</p>
         <form method="post" action="{{ url_for('auth.login') }}" autocomplete="off">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <div class="field">
@@ -45,12 +43,19 @@
             <label for="password">Password</label>
             <input id="password" name="password" type="password" maxlength="256" required autocomplete="current-password">
           </div>
-          <button class="btn" type="submit">Sign in</button>
+          <button class="btn btn-block" type="submit">Sign in</button>
         </form>
-        <p class="hint">Accounts are created by the Student Support administrator. Forgotten your password? Contact the service desk.</p>
+        <p class="hint">Forgotten your password? Contact the service desk.</p>
       </div>
     </div>
-  </section>
-</div>
+
+    <ul class="login-trust">
+      <li><span class="trust-dot" aria-hidden="true"></span>Role-based access</li>
+      <li><span class="trust-dot" aria-hidden="true"></span>Every action audited</li>
+      <li><span class="trust-dot" aria-hidden="true"></span>Evidence stored securely</li>
+    </ul>
+  </main>
+
+  <footer class="login-foot">Confidential · Access is logged · Student Support Service</footer>
 </body>
 </html>
