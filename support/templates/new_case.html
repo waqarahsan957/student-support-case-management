@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}New request{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>New support request</h1>
+    <p>Tell us what you need. You can attach evidence after submitting.</p>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <form method="post" action="{{ url_for('views.new_case') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="row">
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            {% for c in categories %}
+            <option value="{{ c }}" {% if form.get('category') == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="subject">Short subject</label>
+          <input id="subject" name="subject" type="text" maxlength="120" required value="{{ form.get('subject', '') }}">
+        </div>
+      </div>
+      <div class="field">
+        <label for="description">Describe your situation</label>
+        <textarea id="description" name="description" maxlength="4000" required>{{ form.get('description', '') }}</textarea>
+        <div class="hint">Up to 4000 characters. Only you and your assigned support officer can read this.</div>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">Submit request</button>
+        <a class="btn secondary" href="{{ url_for('views.student_dashboard') }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Your privacy</h2>
+    <p class="small">Your request is stored securely and is visible only to you and the officer assigned to it. Administrators can see that a request exists, but not what it says.</p>
+    <p class="small">Every time staff open your case, it is recorded in an audit log.</p>
+  </div>
+</div>
+{% endblock %}

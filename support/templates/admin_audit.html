@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Audit log</h1><p>Append-only record of who did what. Read-only for everyone.</p></div></div>
+
+{% if chain_ok %}
+<div class="chain ok">&#10003; Integrity verified: all {{ chain_rows }} entries link correctly.</div>
+{% else %}
+<div class="chain bad">&#9888; Tampering detected at entry #{{ bad_id }}. The log was modified after it was written.</div>
+{% endif %}
+
+<div class="card flush">
+  <h2>{{ total }} entr{{ 'y' if total == 1 else 'ies' }}</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>#</th><th>Time (UTC)</th><th>User</th><th>Action</th><th>Target</th><th>Details</th><th>IP</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td class="mono">{{ r['id'] }}</td>
+        <td class="muted">{{ r['ts'] }}</td>
+        <td class="mono">{{ r['actor_username'] or '-' }}</td>
+        <td><span class="badge role">{{ r['action'] }}</span></td>
+        <td class="mono">{% if r['target_type'] %}{{ r['target_type'] }}{% if r['target_id'] %} #{{ r['target_id'] }}{% endif %}{% endif %}</td>
+        <td class="small">{{ r['details'] }}</td>
+        <td class="mono muted">{{ r['ip_address'] or '' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+<div class="pager">
+  {% if page > 1 %}<a class="btn small secondary" href="{{ url_for('views.admin_audit', page=page - 1) }}">&larr; Newer</a>{% endif %}
+  <span class="muted small">Page {{ page }} of {{ pages }}</span>
+  {% if page < pages %}<a class="btn small secondary" href="{{ url_for('views.admin_audit', page=page + 1) }}">Older &rarr;</a>{% endif %}
+</div>
+{% endblock %}

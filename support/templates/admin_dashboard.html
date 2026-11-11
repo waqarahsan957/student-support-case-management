@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import case_table, icon %}
+{% block title %}Admin overview{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <div class="eyebrow">Administrator workspace</div>
+    <h1>Administration</h1>
+    <p>System oversight, user management and accountability. Case content stays private to students and officers.</p>
+  </div>
+  <a class="btn light" href="{{ url_for('views.admin_user_new') }}">{{ icon('plus') }}New user</a>
+</section>
+
+<div class="stats">
+  <div class="tile"><span class="tile-ico">{{ icon('users') }}</span><div><div class="num">{{ stats.students }}</div><div class="lbl">Active students</div></div></div>
+  <div class="tile"><span class="tile-ico">{{ icon('user') }}</span><div><div class="num">{{ stats.officers }}</div><div class="lbl">Active officers</div></div></div>
+  <div class="tile in-progress"><span class="tile-ico">{{ icon('folder') }}</span><div><div class="num">{{ stats.open }}</div><div class="lbl">Open cases</div></div></div>
+  <div class="tile {% if stats.unassigned %}alert{% else %}closed{% endif %}"><span class="tile-ico">{{ icon('alert') }}</span><div><div class="num">{{ stats.unassigned }}</div><div class="lbl">Unassigned</div></div></div>
+</div>
+
+{% if chain_ok %}
+<div class="chain ok">{{ icon('shield') }} Audit log integrity verified ({{ chain_rows }} entries, no tampering detected)</div>
+{% else %}
+<div class="chain bad">{{ icon('alert') }} Audit log integrity check FAILED. Investigate immediately.</div>
+{% endif %}
+
+<div class="card flush">
+  <h2>Cases waiting for an officer</h2>
+  {{ case_table(unassigned, show_student=True, show_officer=True) }}
+</div>
+{% endblock %}

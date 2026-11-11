@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import case_table, icon %}
+{% block title %}My requests{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <div class="eyebrow">Student workspace</div>
+    <h1>Welcome, {{ g.user['full_name']|greeting_name }}</h1>
+    <p>Track your requests and talk to your support officer. Only you and your assigned officer can see your case.</p>
+  </div>
+  <a class="btn light" href="{{ url_for('views.new_case') }}">{{ icon('plus') }}New request</a>
+</section>
+
+<div class="stats">
+  {% set ico = {'New': 'sparkle', 'In Progress': 'clock', 'Awaiting Student': 'chat', 'Closed': 'check'} %}
+  {% for s in STATUSES %}
+  <div class="tile {{ s|slug }}"><span class="tile-ico">{{ icon(ico[s]) }}</span><div><div class="num">{{ counts[s] }}</div><div class="lbl">{{ s }}</div></div></div>
+  {% endfor %}
+</div>
+
+<div class="card flush">
+  <h2>All my requests</h2>
+  {{ case_table(cases, show_officer=True) }}
+</div>
+{% endblock %}

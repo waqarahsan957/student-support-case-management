@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_macros.html" import avatar, icon %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<section class="profile-hero">
+  {{ avatar(g.user['full_name'], 'xl') }}
+  <div>
+    <h1>{{ g.user['full_name'] }}</h1>
+    <p><span class="badge role">{{ g.user['role'] }}</span> <span class="muted">@{{ g.user['username'] }}</span></p>
+  </div>
+  <a class="btn light" href="{{ url_for('auth.change_password') }}">{{ icon('key') }}Change password</a>
+</section>
+
+<div class="grid-2">
+  <div class="card">
+    <h2>Account details</h2>
+    <dl class="meta">
+      <dt>Full name</dt><dd>{{ g.user['full_name'] }}</dd>
+      <dt>Username</dt><dd>{{ g.user['username'] }}</dd>
+      <dt>Email</dt><dd>{{ g.user['email'] }}</dd>
+      <dt>Role</dt><dd>{{ g.user["role"]|capitalize }}</dd>
+      {% if g.user['student_id'] %}<dt>Student number</dt><dd class="mono">{{ g.user['student_id'] }}</dd>{% endif %}
+      {% if g.user['course'] %}<dt>Course</dt><dd>{{ g.user['course'] }}</dd>{% endif %}
+      <dt>Member since</dt><dd>{{ g.user['created_at'] }} UTC</dd>
+      <dt>Last sign-in</dt><dd>{{ g.user['last_login_at'] or 'This is your first session' }}{% if g.user['last_login_at'] %} UTC{% endif %}</dd>
+    </dl>
+  </div>
+  <div>
+    <div class="card">
+      <h2>What you can do</h2>
+      <ul class="checks">
+        {% for a in abilities %}<li>{{ a }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="privacy-banner">{{ icon('lock') }} Your session ends after 30 minutes of inactivity. Every sign-in and case access is recorded in the audit log.</div>
+  </div>
+</div>
+{% endblock %}

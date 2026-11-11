@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Student Support Service</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+</head>
+<body>
+<div class="login-shell">
+  <section class="login-art">
+    <div class="brand"><img class="brand-logo" src="{{ url_for('static', filename='logo.svg') }}" alt="" width="46" height="46"><span class="brand-text">Student Support<small>Service Portal</small></span></div>
+    <div>
+      <h1>Support that is private, tracked and accountable.</h1>
+      <p>Submit a request, share evidence and talk to your support officer in one secure place.</p>
+      <ul>
+        <li>Only you and your assigned officer can see your case</li>
+        <li>Every access to your information is recorded</li>
+        <li>Evidence files are checked and stored securely</li>
+      </ul>
+    </div>
+    <div class="art-stats">
+      <div><b>3</b><span>Role-based workspaces</span></div>
+      <div><b>Audited</b><span>Every action recorded</span></div>
+      <div><b>scrypt</b><span>Salted password hashing</span></div>
+    </div>
+  </section>
+  <section class="login-form">
+    <div class="login-box">
+      {% with msgs = get_flashed_messages(with_categories=true) %}
+        {% for category, text in msgs %}<div class="flash {{ category }}">{{ text }}</div>{% endfor %}
+      {% endwith %}
+      <div class="card">
+        <img class="login-mark" src="{{ url_for('static', filename='logo.svg') }}" alt="" width="56" height="56">
+        <h1>Welcome back</h1>
+        <p class="muted">Sign in with your university account.</p>
+        <form method="post" action="{{ url_for('auth.login') }}" autocomplete="off">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" maxlength="64" required autofocus>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" maxlength="256" required autocomplete="current-password">
+          </div>
+          <button class="btn" type="submit">Sign in</button>
+        </form>
+        <p class="hint">Accounts are created by the Student Support administrator. Forgotten your password? Contact the service desk.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

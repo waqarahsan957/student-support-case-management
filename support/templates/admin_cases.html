@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_macros.html" import case_table %}
+{% block title %}All cases{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>All cases</h1><p>Case details only. Open a case to assign an officer.</p></div></div>
+<div class="card flush">
+  <h2>{{ cases|length }} case{{ '' if cases|length == 1 else 's' }}</h2>
+  {{ case_table(cases, show_student=True, show_officer=True) }}
+</div>
+{% endblock %}

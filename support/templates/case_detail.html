@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge, avatar, icon %}
+{% set role = g.user['role'] %}
+{% block title %}Case SC-{{ '%05d'|format(case['id']) }}{% endblock %}
+{% block content %}
+<div class="case-head">
+  <div>
+    <div class="ref">SC-{{ '%05d'|format(case['id']) }} · submitted {{ case['submitted_at'] }} UTC</div>
+    <h1>{{ case['subject'] }}</h1>
+    <span class="badge cat">{{ case['category'] }}</span>
+    {{ status_badge(case['status']) }}
+    {% if case['is_archived'] %}<span class="badge arch">Archived</span>{% endif %}
+  </div>
+  <a class="btn secondary" href="{{ url_for('index') }}">&larr; Back</a>
+</div>
+
+{% if locked %}
+<div class="lock-banner">This case is {% if case['is_archived'] %}archived{% else %}closed{% endif %}. Messages and uploads are switched off{% if role == 'officer' and not case['is_archived'] %}; change the status to re-open it{% endif %}.</div>
+{% endif %}
+
+{% set flow = STATUSES %}
+{% set pos = flow.index(case['status']) if case['status'] in flow else 0 %}
+<ol class="stepper" aria-label="Case progress">
+  {% for s in flow %}
+  <li class="{{ 'done' if loop.index0 < pos else ('now' if loop.index0 == pos else '') }}"><span class="dot">{% if loop.index0 < pos %}{{ icon('check') }}{% else %}{{ loop.index }}{% endif %}</span><span class="step-name">{{ s }}</span></li>
+  {% endfor %}
+</ol>
+
+<div class="grid-2">
+  <div>
+    {% if role == 'admin' %}
+      <div class="privacy-banner">{{ icon('lock') }} Administrators see case details only. The description, messages, notes and evidence are visible to the student and assigned officer only.</div>
+    {% else %}
+      <div class="card">
+        <h2>Description</h2>
+        <div class="desc">{{ case['description'] }}</div>
+      </div>
+
+      <div class="card">
+        <h2>Messages</h2>
+        {% if messages %}
+        <div class="thread">
+          {% for m in messages %}
+          <div class="msgrow {% if m['sender_id'] == g.user['id'] %}mine{% endif %}">
+            {{ avatar(m['full_name'], 'sm') }}
+            <div class="msg {% if m['sender_id'] == g.user['id'] %}mine{% endif %}">
+              <div class="who2"><b>{{ m['full_name'] }}</b> ({{ m['role'] }}) · {{ m['created_at'] }} UTC</div>
+              <div class="body">{{ m['body'] }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+          <p class="muted">No messages yet.</p>
+        {% endif %}
+        {% if not locked %}
+        <form method="post" action="{{ url_for('cases.message', case_id=case['id']) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="field">
+            <label for="body">{% if role == 'officer' %}Message the student{% else %}Message your support officer{% endif %}</label>
+            <textarea id="body" name="body" maxlength="2000" required></textarea>
+          </div>
+          <button class="btn" type="submit">Send message</button>
+        </form>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Supporting evidence</h2>
+        {% if evidence %}
+        <ul class="files">
+          {% for e in evidence %}
+          <li>
+            <span><a href="{{ url_for('cases.download', evidence_id=e['id']) }}">{{ e['original_name'] }}</a>
+              <span class="muted small">· {{ (e['size_bytes'] / 1024)|round(1) }} KB · {{ e['uploaded_at'] }} UTC</span></span>
+            <span class="muted small mono" title="SHA-256 fingerprint">{{ e['sha256'][:12] }}…</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+          <p class="muted">No files uploaded.</p>
+        {% endif %}
+        {% if role == 'student' and not locked %}
+        <form method="post" enctype="multipart/form-data" action="{{ url_for('cases.upload', case_id=case['id']) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="field">
+            <label for="evidence">Add a file</label>
+            <input id="evidence" name="evidence" type="file" accept=".pdf,.png,.jpg,.jpeg,.docx,.txt" required>
+            <div class="hint">PDF, PNG, JPG, DOCX or TXT · max 5 MB · up to 10 files</div>
+          </div>
+          <button class="btn" type="submit">Upload</button>
+        </form>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  <aside>
+    <div class="card">
+      <h2>Case details</h2>
+      <dl class="meta">
+        <dt>Student</dt><dd><div class="person">{{ avatar(case['student_name'], 'sm') }}{{ case['student_name'] }}</div></dd>
+        {% if role != 'student' %}
+        <dt>Student ID</dt><dd class="mono">{{ case['student_number'] }}</dd>
+        <dt>Course</dt><dd>{{ case['course'] }}</dd>
+        {% endif %}
+        <dt>Officer</dt><dd>{% if case['officer_name'] %}<div class="person">{{ avatar(case['officer_name'], 'sm') }}{{ case['officer_name'] }}</div>{% else %}<span class="badge off">Unassigned</span>{% endif %}</dd>
+        <dt>Updated</dt><dd>{{ case['updated_at'] }} UTC</dd>
+      </dl>
+    </div>
+
+    {% if role == 'officer' %}
+    <div class="card">
+      <h2>Update status</h2>
+      <form method="post" action="{{ url_for('cases.set_status', case_id=case['id']) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+          <select name="status" aria-label="Status">
+            {% for s in statuses %}<option value="{{ s }}" {% if s == case['status'] %}selected{% endif %}>{{ s }}</option>{% endfor %}
+          </select>
+        </div>
+        <button class="btn" type="submit" {% if case['is_archived'] %}disabled{% endif %}>Save status</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Internal notes <span class="badge off">Staff only</span></h2>
+      {% for n in notes %}
+      <div class="note"><div class="who2">{{ n['full_name'] }} · {{ n['created_at'] }} UTC</div><div class="body">{{ n['note'] }}</div></div>
+      {% else %}
+      <p class="muted">No notes yet.</p>
+      {% endfor %}
+      {% if not case['is_archived'] %}
+      <form method="post" action="{{ url_for('cases.add_note', case_id=case['id']) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+          <label for="note">Add a note</label>
+          <textarea id="note" name="note" maxlength="2000" required></textarea>
+          <div class="hint">Never shown to the student. Notes cannot be edited or deleted.</div>
+        </div>
+        <button class="btn" type="submit">Save note</button>
+      </form>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if role == 'admin' and not case['is_archived'] %}
+    <div class="card">
+      <h2>Assign officer</h2>
+      <form method="post" action="{{ url_for('cases.assign', case_id=case['id']) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+          <select name="officer_id" aria-label="Officer" required>
+            {% for o in officers %}<option value="{{ o['id'] }}" {% if o['id'] == case['assigned_officer_id'] %}selected{% endif %}>{{ o['full_name'] }}</option>{% endfor %}
+          </select>
+        </div>
+        <button class="btn" type="submit">Assign</button>
+      </form>
+    </div>
+    {% if case['status'] == 'Closed' %}
+    <div class="card">
+      <h2>Archive</h2>
+      <p class="small muted">Archiving makes a closed case read-only. It is kept, not deleted.</p>
+      <form method="post" action="{{ url_for('cases.archive', case_id=case['id']) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn danger" type="submit">Archive case</button>
+      </form>
+    </div>
+    {% endif %}
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

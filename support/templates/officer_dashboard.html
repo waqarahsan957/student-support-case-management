@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import case_table, icon %}
+{% block title %}My cases{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <div class="eyebrow">Officer workspace</div>
+    <h1>Welcome, {{ g.user['full_name']|greeting_name }}</h1>
+    <p>Only cases assigned to you are shown. Private notes are never visible to students.</p>
+  </div>
+</section>
+
+<div class="stats">
+  {% set ico = {'New': 'sparkle', 'In Progress': 'clock', 'Awaiting Student': 'chat', 'Closed': 'check'} %}
+  {% for s in STATUSES %}
+  <a class="tile {{ s|slug }}" href="{{ url_for('views.officer_dashboard', status=s) }}"><span class="tile-ico">{{ icon(ico[s]) }}</span><div><div class="num">{{ counts[s] }}</div><div class="lbl">{{ s }}</div></div></a>
+  {% endfor %}
+</div>
+
+<div class="chips">
+  <a class="chip {% if not active_status %}active{% endif %}" href="{{ url_for('views.officer_dashboard') }}">All</a>
+  {% for s in statuses %}
+  <a class="chip {% if active_status == s %}active{% endif %}" href="{{ url_for('views.officer_dashboard', status=s) }}">{{ s }}</a>
+  {% endfor %}
+</div>
+
+<div class="card flush">
+  <h2>Cases</h2>
+  {{ case_table(cases, show_student=True) }}
+</div>
+{% endblock %}
