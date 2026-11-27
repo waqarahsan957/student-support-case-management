@@ -15,22 +15,31 @@ The Student Support Service currently handles sensitive requests (wellbeing, fin
 
 ## Quick start
 
+Requires Python 3.11 or newer.
+
 ```bash
+git clone https://github.com/waqarahsan957/student-support-case-management.git
+cd student-support-case-management
+python -m venv .venv                # create a virtual environment (once)
+source .venv/bin/activate           # Windows: .venv\Scripts\activate
 pip install -r requirements.txt     # installs Flask, cryptography and pytest
-python seed.py                      # creates demo users - PASSWORDS ARE PRINTED ONCE, copy them
+python -m pytest -q                 # all tests should pass
+python seed.py                      # demo users and sample cases - PASSWORDS ARE PRINTED ONCE, copy them
 python app.py                       # open http://127.0.0.1:5000
 ```
+
+Next time, only `source .venv/bin/activate` (Windows: `.venv\Scripts\activate`) and `python app.py` are needed.
 
 Run the tests:
 
 ```bash
-python -m pytest -v                 # all 130 tests, all should pass
+python -m pytest -v                 # all 136 tests, all should pass
 python -m pytest -m unit            # 34 unit tests: single functions, no server or database
-python -m pytest -m integration     # 94 integration tests: Flask test client + real SQLite
+python -m pytest -m integration     # 100 integration tests: Flask test client + real SQLite
 python -m pytest -m e2e             # 2 end-to-end tests: real HTTP server, full case journey
 ```
 
-GitHub Actions (`.github/workflows/tests.yml`) runs all three levels on Python 3.11 and 3.12 for every push and pull request.
+GitHub Actions (`.github/workflows/tests.yml`) runs all three levels on Python 3.11 and 3.12 for every pull request and every merge into main.
 
 Start again from scratch: `python seed.py --reset`
 
@@ -47,7 +56,7 @@ Start again from scratch: `python seed.py --reset`
 | Two separate databases: `support.db` (case data) and `audit.db` (append-only audit trail, edits and deletes blocked by triggers) | `support/db.py` |
 | Parameterised SQL + CHECK constraints | `support/db.py` |
 | Dashboards, user management, audit page | `support/views.py` |
-| 130 automated tests at three levels (unit, integration, end-to-end), run by GitHub Actions on every push | `tests/`, `.github/workflows/tests.yml` |
+| 136 automated tests at three levels (unit, integration, end-to-end), run by GitHub Actions on every pull request | `tests/`, `.github/workflows/tests.yml` |
 | Full report (requirements, STRIDE, ethics, risk) | `docs/Security_Report.docx` |
 
 ## Project layout
@@ -66,11 +75,14 @@ docs/                   report, trust-boundary diagram
   diagrams/             DFD level 0 and 1, UML use case, class and sequence diagrams
 ```
 
-## Deployment notes (important for real use)
+## Deployment
 
-1. Serve **only over HTTPS** (reverse proxy such as Nginx/Caddy) and set the environment variable `COOKIE_SECURE=1`.
-2. Run with a production server (for example `waitress-serve --listen=127.0.0.1:8000 app:app`), not the built-in development server.
-3. Set `SECRET_KEY` as an environment variable, or let the app create `instance/secret_key` (never commit it).
-4. Set `DATA_ENCRYPTION_KEY` as an environment variable, or let the app create `instance/data.key` (never commit it). **Back this key up separately from the database.** If it is lost, encrypted case text and evidence files cannot be recovered. Generate one with `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
-5. Keep backups of the `instance/` folder encrypted as well, and store the key in a different place from the backups.
-6. The audit trail is a separate file (`instance/audit.db`). Set `AUDIT_DATABASE` to keep it on different, ideally write-once, storage, and periodically copy the newest audit-log hash to another system.
+The full guide is in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md): configuration, a hardened Linux server setup (gunicorn, systemd sandboxing, Nginx with HTTPS), an optional Docker image, database and key protection, encrypted backups, a go-live checklist and maintenance. In short:
+
+1. Serve **only over HTTPS** behind a reverse proxy, with `COOKIE_SECURE=1` and `TRUST_PROXY=1`.
+2. Run with gunicorn as an unprivileged user, never the built-in development server.
+3. Set `SECRET_KEY` and `DATA_ENCRYPTION_KEY` as environment variables, and **back up the data key separately from the database**. If it is lost, encrypted case text and evidence cannot be recovered.
+4. Start a real deployment with `python seed.py --admin-only` (one administrator, no demo data).
+5. Keep the audit trail (`AUDIT_DATABASE`) on separate storage and take encrypted backups.
+
+Docker (optional): `docker build -t student-support .` then see section 5 of the guide.
