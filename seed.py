@@ -1,7 +1,9 @@
-"""Create demo accounts and a few sample cases.
+"""Create demo accounts and a few sample cases, or only a first administrator.
 
-    python seed.py            (first time)
-    python seed.py --reset    (wipe the database and start again)
+    python seed.py              demo users and sample cases (development, demos)
+    python seed.py --reset      wipe the databases and uploads, then seed again
+    python seed.py --admin-only one administrator and nothing else (real deployment).
+                                The password must be changed at the first sign-in.
 
 Passwords are RANDOM and printed ONCE here. There are no default passwords in
 the code, so there is nothing for an attacker to guess from GitHub.
@@ -51,6 +53,19 @@ def main():
         db = get_db()
         if db.execute("SELECT COUNT(*) FROM users").fetchone()[0]:
             print("Database already has users. Use  python seed.py --reset  to start again.")
+            return
+
+        if "--admin-only" in sys.argv:
+            password = security.generate_password()
+            db.execute(
+                "INSERT INTO users (username, full_name, email, password_hash, role, "
+                "must_change_password, created_at) VALUES (?,?,?,?, 'admin', 1, ?)",
+                ("admin1", "System Administrator", "admin1@uni.example",
+                 generate_password_hash(password), utcnow()))
+            db.commit()
+            print("\nFirst administrator (password shown ONCE, it must be changed at first sign-in):\n")
+            print(f"  admin    admin1     {password}\n")
+            print("Create officer and student accounts from the Users page after signing in.\n")
             return
 
         print("\nDemo accounts (passwords are shown ONCE - copy them now):\n")

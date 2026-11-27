@@ -20,6 +20,7 @@ Security notes
 - CHECK constraints repeat the business rules inside the database itself
   (defence in depth): even a coding mistake cannot store an invalid status.
 """
+import os
 import sqlite3
 from datetime import datetime, timezone
 
@@ -160,6 +161,12 @@ def init_db():
     conn.executescript(AUDIT_SCHEMA)
     _move_old_audit_log(conn)
     conn.commit()
+    # Only the app's own user may read or write the database files.
+    for path in (current_app.config["DATABASE"], current_app.config["AUDIT_DATABASE"]):
+        try:
+            os.chmod(path, 0o600)
+        except OSError:
+            pass  # e.g. Windows, which does not use these permission bits
 
 
 def _move_old_audit_log(conn):
