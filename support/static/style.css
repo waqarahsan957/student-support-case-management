@@ -787,3 +787,10 @@ a.kpi:hover .kpi-hint { color: var(--ink); }
   .queue-row { grid-template-columns: 1fr 1fr; }
   .pulse-labels { font-size: .55rem; }
 }
+
+/* Delete operations: file tile with its delete button, and the confirmation tick */
+.file-cell { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.file-cell form { margin: 0; }
+.file-cell .btn { width: 100%; }
+.confirm-check { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: .9rem; }
+.confirm-check input { width: auto; margin: 0; }
