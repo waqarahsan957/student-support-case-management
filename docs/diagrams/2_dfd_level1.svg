@@ -3,7 +3,7 @@
 <rect width="1530" height="1070" fill="#ffffff"/>
 <text x="28" y="40" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" font-style="normal" text-anchor="start" fill="#1f2933">Data flow diagram, level 1, with trust boundaries</text>
 <path d="M400,82 L400,930" fill="none" stroke="#c92a2a" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="400" y="74" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#c92a2a">TB1  browser | application</text>
+<text x="400" y="74" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#c92a2a">TB0  browser | application</text>
 <path d="M1110,82 L1110,930" fill="none" stroke="#c92a2a" stroke-width="2" stroke-dasharray="9 6"/>
 <text x="1110" y="74" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#c92a2a">TB2  application | storage</text>
 <path d="M700,156 L760,156" fill="none" stroke="#52606d" stroke-width="1.3"/>
@@ -155,6 +155,8 @@
 <text x="420" y="960.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#2b8a3e">The data key (instance/data.key or DATA_ENCRYPTION_KEY) encrypts every flow into D2 and D3</text>
 <text x="420" y="975.6" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#2b8a3e">before it crosses TB2 (Fernet from the cryptography library). D1 holds only scrypt password hashes.</text>
 <text x="30" y="966" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">* repeated for readability</text>
+<text x="620" y="1012.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="start" fill="#c92a2a">TB1 (request pipeline to business logic) is inside every process: the login,</text>
+<text x="620" y="1026.95" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="start" fill="#c92a2a">role and object-level checks run before any data store is touched.</text>
 <rect x="30" y="1005" width="90" height="30" rx="2" fill="#eef1f4" stroke="#495663" stroke-width="1.5"/>
 <text x="75.0" y="1024.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600" font-style="normal" text-anchor="middle" fill="#1f2933">Entity</text>
 <rect x="140" y="999" width="100" height="42" rx="12" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
