@@ -4,7 +4,7 @@ from flask import (
 )
 from werkzeug.security import generate_password_hash
 
-from . import audit, security, stats as overview_stats
+from . import audit, crypto, security, stats as overview_stats
 from .auth import login_required, role_required
 from .constants import CATEGORIES, STATUSES
 from .db import get_db, utcnow
@@ -19,6 +19,11 @@ LIST_SQL = """
     JOIN users s ON s.id = c.student_user_id
     LEFT JOIN users o ON o.id = c.assigned_officer_id
 """
+
+
+def _list_rows(sql, params=()):
+    """Run a case list query and decrypt the subject for display."""
+    return crypto.decrypt_rows(get_db().execute(sql, params).fetchall(), ("subject",))
 
 
 def _status_counts(rows):
@@ -87,8 +92,8 @@ def profile():
 @login_required
 @role_required("student")
 def student_dashboard():
-    rows = get_db().execute(LIST_SQL + " WHERE c.student_user_id = ? ORDER BY c.updated_at DESC",
-                            (g.user["id"],)).fetchall()
+    rows = _list_rows(LIST_SQL + " WHERE c.student_user_id = ? ORDER BY c.updated_at DESC",
+                      (g.user["id"],))
     counts = _status_counts(rows)
     segments, total = _status_segments(counts)
     open_n = total - counts["Closed"]
@@ -134,7 +139,9 @@ def new_case():
         cur = db.execute(
             "INSERT INTO cases (student_user_id, category, subject, description, status, "
             "submitted_at, updated_at) VALUES (?,?,?,?, 'New', ?, ?)",
-            (g.user["id"], form["category"], form["subject"], form["description"], now, now))
+            # Subject and description are encrypted before they reach the database.
+            (g.user["id"], form["category"], crypto.encrypt_text(form["subject"]),
+             crypto.encrypt_text(form["description"]), now, now))
         audit.log("CASE_CREATED", "case", cur.lastrowid, f"category={form['category']}")
         flash("Your request has been submitted. You can add evidence below.", "ok")
         return redirect(url_for("cases.detail", case_id=cur.lastrowid))
@@ -149,11 +156,11 @@ def officer_dashboard():
     status = request.args.get("status", "")
     sql = LIST_SQL + " WHERE c.assigned_officer_id = ?"
     params = [g.user["id"]]
-    all_rows = get_db().execute(sql, params).fetchall()
+    all_rows = _list_rows(sql, params)
     if status in STATUSES:  # whitelist: user input is never put into the SQL text
         sql += " AND c.status = ?"
         params.append(status)
-    rows = get_db().execute(sql + " ORDER BY c.updated_at DESC", params).fetchall()
+    rows = _list_rows(sql + " ORDER BY c.updated_at DESC", params)
     counts = _status_counts(all_rows)
     segments, total = _status_segments(counts)
     needs_action = [r for r in all_rows if r["status"] in ("New", "In Progress")]
@@ -177,11 +184,9 @@ def officer_dashboard():
 @login_required
 @role_required("admin")
 def admin_dashboard():
-    db = get_db()
-    recent = db.execute(
+    recent = _list_rows(
         LIST_SQL + " WHERE c.assigned_officer_id IS NULL AND c.status != 'Closed' "
-        "ORDER BY c.submitted_at ASC LIMIT 10"
-    ).fetchall()
+        "ORDER BY c.submitted_at ASC LIMIT 10")
     ok, chain_rows, _bad = audit.verify_chain()
     pipeline, pipeline_total = overview_stats.status_pipeline()
     mosaic, mosaic_total = overview_stats.category_mosaic()
@@ -221,7 +226,7 @@ def admin_cases():
         title = "Unassigned cases"
     else:
         active_filter = ""
-    rows = get_db().execute(sql + " ORDER BY c.updated_at DESC", params).fetchall()
+    rows = _list_rows(sql + " ORDER BY c.updated_at DESC", params)
     return render_template(
         "admin_cases.html", cases=rows, active_filter=active_filter, list_title=title,
     )

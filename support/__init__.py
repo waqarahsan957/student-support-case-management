@@ -5,7 +5,7 @@ from datetime import timedelta
 
 from flask import Flask, g, redirect, render_template, url_for
 
-from . import audit, auth, cases, db, security, views
+from . import audit, auth, cases, crypto, db, security, views
 from .constants import CATEGORIES, STATUSES
 
 
@@ -49,9 +49,12 @@ def create_app(test_config=None):
         app.config.update(test_config)
     app.config["SECRET_KEY"] = app.config.get("SECRET_KEY") or _load_secret_key(app.instance_path)
 
+    crypto.init_app(app)  # loads the data encryption key (separate from SECRET_KEY)
     db.init_app(app)
     with app.app_context():
         db.init_db()  # creates tables if they do not exist yet
+        # Upgrade older databases: encrypt any sensitive value still in plain text.
+        crypto.encrypt_existing_data(db.get_db(), app.config["UPLOAD_FOLDER"])
 
     app.before_request(security.csrf_protect)
     app.after_request(security.add_security_headers)
