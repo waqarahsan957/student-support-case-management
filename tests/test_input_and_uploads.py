@@ -2,6 +2,7 @@
 import io
 import os
 
+from support import crypto
 from support.db import get_db
 
 PDF = b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\n%%EOF"
@@ -77,7 +78,8 @@ def test_sql_injection_text_is_stored_literally(app, make_client, helpers):
         "category": "Academic", "subject": evil, "description": "Normal description text here."})
     with app.app_context():
         db = get_db()
-        assert db.execute("SELECT subject FROM cases").fetchone()[0] == evil
+        stored = db.execute("SELECT subject FROM cases").fetchone()[0]
+        assert crypto.decrypt_text(stored) == evil
         assert db.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 5
 
 

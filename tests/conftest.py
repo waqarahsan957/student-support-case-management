@@ -3,11 +3,13 @@ import os
 import sys
 
 import pytest
+from cryptography.fernet import Fernet
 from werkzeug.security import generate_password_hash
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from support import create_app  # noqa: E402
+from support import crypto  # noqa: E402
 from support.db import get_db, utcnow  # noqa: E402
 
 PASSWORD = "Correct-Horse-Battery-9"
@@ -21,6 +23,7 @@ def app(tmp_path):
     app = create_app({
         "TESTING": True,
         "SECRET_KEY": "test-secret-key",
+        "DATA_ENCRYPTION_KEY": Fernet.generate_key(),   # throwaway key per test
         "DATABASE": str(tmp_path / "test.db"),
         "UPLOAD_FOLDER": str(tmp_path / "uploads"),
         "SESSION_COOKIE_SECURE": False,
@@ -90,7 +93,7 @@ def make_case(app, student="student1", officer=None, status="New", subject="Test
         cur = db.execute(
             "INSERT INTO cases (student_user_id, category, subject, description, status, "
             "assigned_officer_id, submitted_at, updated_at) VALUES (?,?,?,?,?,?,?,?)",
-            (uid(app, student), category, subject, description, status,
+            (uid(app, student), category, crypto.encrypt_text(subject), crypto.encrypt_text(description), status,
              uid(app, officer) if officer else None, utcnow(), utcnow()))
         db.commit()
         return cur.lastrowid

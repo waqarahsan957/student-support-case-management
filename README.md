@@ -36,10 +36,11 @@ Start again from scratch: `python seed.py --reset`
 | Password hashing (scrypt), lock-out, session handling, role decorators | `support/auth.py` |
 | CSRF protection, security headers, input validation, password policy, upload content checks | `support/security.py` |
 | Object-level access control (own case / assigned case / admin metadata only), uploads, notes | `support/cases.py` |
+| Encryption at rest (Fernet from the `cryptography` library) for case subject, description, messages, staff notes and evidence files | `support/crypto.py` |
 | Hash-chained, tamper-evident audit log | `support/audit.py` |
 | Parameterised SQL + CHECK constraints | `support/db.py` |
 | Dashboards, user management, audit page | `support/views.py` |
-| 60 automated tests | `tests/` |
+| 70 automated tests | `tests/` |
 | Full report (requirements, STRIDE, ethics, risk) | `docs/Security_Report.docx` |
 
 ## Project layout
@@ -50,7 +51,7 @@ seed.py                 demo users and sample cases (random passwords)
 requirements.txt
 support/                the application package
   __init__.py           app factory + configuration
-  auth.py  cases.py  views.py  audit.py  security.py  db.py  constants.py
+  auth.py  cases.py  views.py  audit.py  security.py  db.py  crypto.py  stats.py  constants.py
   templates/            HTML pages (Jinja2, auto-escaped)
   static/               style.css, favicon
 tests/                  pytest security + functional tests
@@ -62,9 +63,6 @@ docs/                   report, trust-boundary diagram, guides
 1. Serve **only over HTTPS** (reverse proxy such as Nginx/Caddy) and set the environment variable `COOKIE_SECURE=1`.
 2. Run with a production server (for example `waitress-serve --listen=127.0.0.1:8000 app:app`), not the built-in development server.
 3. Set `SECRET_KEY` as an environment variable, or let the app create `instance/secret_key` (never commit it).
-4. Use full-disk encryption and encrypted backups for the `instance/` folder (database and evidence files).
-5. Periodically copy the newest audit-log hash to another system.
-
-## Suggested Git commit sequence
-
-See `docs/STEP_BY_STEP_GUIDE_URDU.md`, section "GitHub par commits".
+4. Set `DATA_ENCRYPTION_KEY` as an environment variable, or let the app create `instance/data.key` (never commit it). **Back this key up separately from the database.** If it is lost, encrypted case text and evidence files cannot be recovered. Generate one with `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
+5. Keep backups of the `instance/` folder encrypted as well, and store the key in a different place from the backups.
+6. Periodically copy the newest audit-log hash to another system.
