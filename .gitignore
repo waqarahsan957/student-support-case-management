@@ -10,3 +10,10 @@ venv/
 
 CLAUDE.md
 test.txt
+# Personal notes, kept locally only
+docs/VIVA_NOTES.md
+docs/STEP_BY_STEP_GUIDE_URDU.md
+
+# University assessment PDFs (not ours to publish)
+COM7033*.pdf
+docs/COM7033*.pdf
