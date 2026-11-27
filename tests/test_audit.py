@@ -1,6 +1,18 @@
 """Audit trail tests (STRIDE: Repudiation, Tampering)."""
+import sqlite3
+
 from support import audit
 from support.db import get_db
+
+
+def _open_audit_file_as_attacker(app):
+    """Simulate someone with direct access to audit.db (not through the app).
+    They can remove the append-only triggers; the hash chain must still
+    reveal what they changed."""
+    conn = sqlite3.connect(app.config["AUDIT_DATABASE"])
+    conn.execute("DROP TRIGGER audit_log_no_update")
+    conn.execute("DROP TRIGGER audit_log_no_delete")
+    return conn
 
 
 def _actions(app):
@@ -57,10 +69,11 @@ def test_tampering_with_a_row_is_detected(app, make_client, helpers):
     helpers.login(c, "student1")
     helpers.login(make_client(), "officer1")
     helpers.login(make_client(), "admin1")
+    conn = _open_audit_file_as_attacker(app)
+    conn.execute("UPDATE audit_log SET actor_username = 'someone-else' WHERE id = 2")
+    conn.commit()
+    conn.close()
     with app.app_context():
-        db = get_db()
-        db.execute("UPDATE audit_log SET actor_username = 'someone-else' WHERE id = 2")
-        db.commit()
         ok, _count, bad = audit.verify_chain()
     assert not ok and bad == 2
 
@@ -69,10 +82,11 @@ def test_deleting_a_row_is_detected(app, make_client, helpers):
     helpers.login(make_client(), "student1")
     helpers.login(make_client(), "officer1")
     helpers.login(make_client(), "admin1")
+    conn = _open_audit_file_as_attacker(app)
+    conn.execute("DELETE FROM audit_log WHERE id = 2")
+    conn.commit()
+    conn.close()
     with app.app_context():
-        db = get_db()
-        db.execute("DELETE FROM audit_log WHERE id = 2")
-        db.commit()
         ok, _count, bad = audit.verify_chain()
     assert not ok and bad == 3
 
@@ -81,10 +95,10 @@ def test_admin_audit_page_shows_tamper_warning(app, make_client, helpers):
     admin = make_client()
     helpers.login(admin, "admin1")
     assert b"Integrity verified" in admin.get("/admin/audit").data
-    with app.app_context():
-        db = get_db()
-        db.execute("UPDATE audit_log SET action = 'NOTHING_TO_SEE' WHERE id = 1")
-        db.commit()
+    conn = _open_audit_file_as_attacker(app)
+    conn.execute("UPDATE audit_log SET action = 'NOTHING_TO_SEE' WHERE id = 1")
+    conn.commit()
+    conn.close()
     assert b"Tampering detected" in admin.get("/admin/audit").data
 
 
