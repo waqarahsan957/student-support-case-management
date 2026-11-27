@@ -2,6 +2,8 @@
 
 How to run the Student Support Case Management System securely, from a local demo to a production Linux server, with an optional Docker image.
 
+> **Current status:** the system runs locally only (Option A) and is not deployed on any public server. Sections 4 to 8 describe how it **would** be deployed if the university put it into real use; they are part of the SSDLC deployment stage, not a record of a live system. The Docker image (Option C) has been built and run locally to check that it works.
+
 ## 1. Architecture
 
 ```
