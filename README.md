@@ -62,7 +62,8 @@ support/                the application package
   templates/            HTML pages (Jinja2, auto-escaped)
   static/               style.css, favicon
 tests/                  pytest security + functional tests
-docs/                   report, trust-boundary diagram, guides
+docs/                   report, trust-boundary diagram
+  diagrams/             DFD level 0 and 1, UML use case, class and sequence diagrams
 ```
 
 ## Deployment notes (important for real use)
