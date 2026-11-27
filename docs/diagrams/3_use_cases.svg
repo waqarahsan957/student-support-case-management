@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="900" viewBox="0 0 1300 900">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1f2933" stroke-width="1.4"/></marker><marker id="diamond" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="14" markerHeight="10" orient="auto-start-reverse"><path d="M1,5 L7,1 L13,5 L7,9 z" fill="#1f2933"/></marker></defs>
+<rect width="1300" height="900" fill="#ffffff"/>
+<text x="28" y="40" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" font-style="normal" text-anchor="start" fill="#1f2933">UML use case diagram</text>
+<rect x="300" y="70" width="760" height="790" rx="4" fill="#fbfcfe" stroke="#1f2933" stroke-width="1.5"/>
+<text x="680" y="96" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">Student Support Case Management System</text>
+<circle cx="120" cy="230" r="12" fill="#fff" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M120,242 L120,274" fill="none" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M100,254 L140,254" fill="none" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M120,274 L104,300" fill="none" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M120,274 L136,300" fill="none" stroke="#1f2933" stroke-width="1.6"/>
+<text x="120" y="320" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">Student</text>
+<circle cx="120" cy="660" r="12" fill="#fff" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M120,672 L120,704" fill="none" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M100,684 L140,684" fill="none" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M120,704 L104,730" fill="none" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M120,704 L136,730" fill="none" stroke="#1f2933" stroke-width="1.6"/>
+<text x="120" y="750" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">Support officer</text>
+<circle cx="1210" cy="450" r="12" fill="#fff" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M1210,462 L1210,494" fill="none" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M1190,474 L1230,474" fill="none" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M1210,494 L1194,520" fill="none" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M1210,494 L1226,520" fill="none" stroke="#1f2933" stroke-width="1.6"/>
+<text x="1210" y="540" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">Administrator</text>
+<path d="M140,262 L322,140" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M140,262 L322,186" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M140,262 L322,232" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M140,262 L322,278" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M140,262 L322,324" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M140,262 L322,370" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M140,262 L322,430" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M140,262 L322,476" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M140,262 L322,522" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M140,692 L322,430" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M140,692 L322,476" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M140,692 L322,522" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M140,692 L322,600" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M140,692 L322,646" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M140,692 L322,692" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M140,692 L322,738" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M140,692 L322,784" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M1190,482 L1018,140" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M1190,482 L1018,186" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M1190,482 L1018,232" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M1190,482 L1018,278" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M1190,482 L1018,324" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M1190,482 L1018,370" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M1190,482 L1018,416" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M1190,482 L578,430" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M1190,482 L578,476" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M1190,482 L578,522" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+<ellipse cx="450" cy="140" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="450" y="144.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Submit support request</text>
+<ellipse cx="450" cy="186" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="450" y="190.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Upload evidence</text>
+<ellipse cx="450" cy="232" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="450" y="236.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Delete own evidence file</text>
+<ellipse cx="450" cy="278" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="450" y="282.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Withdraw new request</text>
+<ellipse cx="450" cy="324" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="450" y="328.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">View own cases and progress</text>
+<ellipse cx="450" cy="370" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="450" y="374.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Message assigned officer</text>
+<ellipse cx="450" cy="430" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="450" y="434.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Sign in and sign out</text>
+<ellipse cx="450" cy="476" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="450" y="480.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Change password</text>
+<ellipse cx="450" cy="522" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="450" y="526.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">View profile</text>
+<ellipse cx="450" cy="600" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="450" y="604.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">View assigned cases</text>
+<ellipse cx="450" cy="646" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="450" y="650.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Change case status</text>
+<ellipse cx="450" cy="692" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="450" y="696.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Add private staff note</text>
+<ellipse cx="450" cy="738" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="450" y="742.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Message student</text>
+<ellipse cx="450" cy="784" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="450" y="788.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Download evidence</text>
+<ellipse cx="890" cy="140" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="890" y="144.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Create user account</text>
+<ellipse cx="890" cy="186" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="890" y="190.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Disable or enable user</text>
+<ellipse cx="890" cy="232" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="890" y="236.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Reset user password</text>
+<ellipse cx="890" cy="278" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="890" y="282.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Assign case to officer</text>
+<ellipse cx="890" cy="324" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="890" y="328.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Archive closed case</text>
+<ellipse cx="890" cy="370" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="890" y="374.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Delete archived case</text>
+<ellipse cx="890" cy="416" rx="128" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="890" y="420.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">View and verify audit log</text>
+<ellipse cx="890" cy="660" rx="140" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="890" y="664.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Check file type, size and content</text>
+<ellipse cx="890" cy="760" rx="140" ry="20" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="890" y="764.5" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Lock account after 5 failures</text>
+<path d="M578,186 L770,648" fill="none" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="728" y="400" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">«include»</text>
+<path d="M758,768 L570,440" fill="none" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="700" y="600" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">«extend»</text>
+<text x="680" y="828.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="middle" fill="#52606d">Every use case that changes data also writes a hash-chained audit event.</text>
+<text x="680" y="843.6" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="middle" fill="#52606d">The administrator's use cases never reveal case content (least privilege).</text>
+</svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="1010" viewBox="0 0 1420 1010">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1f2933" stroke-width="1.4"/></marker><marker id="diamond" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="14" markerHeight="10" orient="auto-start-reverse"><path d="M1,5 L7,1 L13,5 L7,9 z" fill="#1f2933"/></marker></defs>
+<rect width="1420" height="1010" fill="#ffffff"/>
+<text x="28" y="40" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" font-style="normal" text-anchor="start" fill="#1f2933">UML class diagram: data model in two separate databases</text>
+<rect x="24" y="64" width="1372" height="590" rx="4" fill="#fbfcfe" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="2 0"/>
+<rect x="24" y="64" width="230" height="28" rx="0" fill="#eef1f4" stroke="#1f2933" stroke-width="1.5"/>
+<text x="139" y="83" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">support.db  (operational data)</text>
+<rect x="24" y="690" width="1372" height="280" rx="4" fill="#fbfcfe" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="24" y="690" width="230" height="28" rx="0" fill="#eef1f4" stroke="#1f2933" stroke-width="1.5"/>
+<text x="139" y="709" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">audit.db  (audit trail only)</text>
+<rect x="50" y="120" width="340" height="292" rx="2" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="50" y="120" width="340" height="30" fill="#e7efff" stroke="#1f2933" stroke-width="1.5"/>
+<text x="220.0" y="140" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">User</text>
+<text x="60" y="170" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">id : int  {PK}</text>
+<text x="60" y="188" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">username : text  {unique}</text>
+<text x="60" y="206" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">full_name : text</text>
+<text x="60" y="224" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">email : text</text>
+<text x="60" y="242" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">password_hash : text  (scrypt)</text>
+<text x="60" y="260" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">role : student | officer | admin</text>
+<text x="60" y="278" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">student_id : text  {unique, students only}</text>
+<text x="60" y="296" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">course : text</text>
+<text x="60" y="314" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">is_active : bool</text>
+<text x="60" y="332" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">must_change_password : bool</text>
+<text x="60" y="350" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">session_version : int</text>
+<text x="60" y="368" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">failed_attempts : int</text>
+<text x="60" y="386" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">locked_until : datetime</text>
+<text x="60" y="404" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">created_at, last_login_at : datetime</text>
+<rect x="520" y="120" width="380" height="238" rx="2" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="520" y="120" width="380" height="30" fill="#e7efff" stroke="#1f2933" stroke-width="1.5"/>
+<text x="710.0" y="140" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">Case</text>
+<text x="530" y="170" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">id : int  {PK}</text>
+<text x="530" y="188" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">student_user_id : int  {FK User}</text>
+<text x="530" y="206" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">assigned_officer_id : int  {FK User, optional}</text>
+<text x="530" y="224" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">category : Academic | Financial | Wellbeing |</text>
+<text x="530" y="242" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">      Disability | Accommodation | Other</text>
+<text x="530" y="260" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#2b8a3e">subject : text  «encrypted»</text>
+<text x="530" y="278" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#2b8a3e">description : text  «encrypted»</text>
+<text x="530" y="296" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">status : New | In Progress |</text>
+<text x="530" y="314" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">      Awaiting Student | Closed</text>
+<text x="530" y="332" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">is_archived : bool</text>
+<text x="530" y="350" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">submitted_at, updated_at : datetime</text>
+<rect x="1030" y="110" width="340" height="130" rx="2" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1030" y="110" width="340" height="30" fill="#e7efff" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1200.0" y="130" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">Message</text>
+<text x="1040" y="160" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">id : int  {PK}</text>
+<text x="1040" y="178" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">case_id : int  {FK Case}</text>
+<text x="1040" y="196" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">sender_id : int  {FK User}</text>
+<text x="1040" y="214" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#2b8a3e">body : text  «encrypted»</text>
+<text x="1040" y="232" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">created_at : datetime</text>
+<rect x="1030" y="270" width="340" height="130" rx="2" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1030" y="270" width="340" height="30" fill="#e7efff" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1200.0" y="290" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">StaffNote</text>
+<text x="1040" y="320" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">id : int  {PK}</text>
+<text x="1040" y="338" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">case_id : int  {FK Case}</text>
+<text x="1040" y="356" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">officer_id : int  {FK User}</text>
+<text x="1040" y="374" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#2b8a3e">note : text  «encrypted», officers only</text>
+<text x="1040" y="392" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">created_at : datetime</text>
+<rect x="1030" y="430" width="340" height="184" rx="2" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="1030" y="430" width="340" height="30" fill="#e7efff" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1200.0" y="450" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">Evidence</text>
+<text x="1040" y="480" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">id : int  {PK}</text>
+<text x="1040" y="498" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">case_id : int  {FK Case}</text>
+<text x="1040" y="516" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">uploader_id : int  {FK User}</text>
+<text x="1040" y="534" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">original_name : text  (display only)</text>
+<text x="1040" y="552" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">stored_name : text  {unique, random hex}</text>
+<text x="1040" y="570" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">mime_type, size_bytes</text>
+<text x="1040" y="588" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">sha256 : text  (checked on download)</text>
+<text x="1040" y="606" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#2b8a3e">file bytes on disk «encrypted»</text>
+<path d="M390,200 L520,200" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="455" y="192" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="italic" text-anchor="middle" fill="#1f2933">submits</text>
+<text x="398" y="218" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">1</text>
+<text x="512" y="218" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="end" fill="#1f2933">0..*</text>
+<path d="M390,290 L520,290" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="455" y="282" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="italic" text-anchor="middle" fill="#1f2933">is assigned</text>
+<text x="398" y="308" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">0..1</text>
+<text x="512" y="308" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="end" fill="#1f2933">0..*</text>
+<text x="455" y="340" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="middle" fill="#52606d">(officer)</text>
+<path d="M900,220 L960,220 L960,170 L1030,170" fill="none" stroke="#1f2933" stroke-width="1.5" marker-start="url(#diamond)"/>
+<text x="1022" y="164" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="end" fill="#1f2933">0..*</text>
+<path d="M900,220 L960,220 L960,330 L1030,330" fill="none" stroke="#1f2933" stroke-width="1.5" marker-start="url(#diamond)"/>
+<text x="1022" y="324" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="end" fill="#1f2933">0..*</text>
+<path d="M900,220 L960,220 L960,490 L1030,490" fill="none" stroke="#1f2933" stroke-width="1.5" marker-start="url(#diamond)"/>
+<text x="1022" y="484" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="end" fill="#1f2933">0..*</text>
+<text x="912" y="212" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">1</text>
+<text x="520" y="400.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">Filled diamond = composition: messages, notes and evidence</text>
+<text x="520" y="414.95" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">are deleted together with their case (withdraw or retention delete).</text>
+<text x="520" y="429.9" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">Enforced by foreign keys (PRAGMA foreign_keys = ON).</text>
+<rect x="50" y="740" width="430" height="220" rx="2" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="50" y="740" width="430" height="30" fill="#e7efff" stroke="#1f2933" stroke-width="1.5"/>
+<text x="265.0" y="760" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">AuditLog</text>
+<text x="60" y="790" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">id : int  {PK}</text>
+<text x="60" y="808" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">ts : datetime</text>
+<text x="60" y="826" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">actor_id : int  (no FK, kept for removed users)</text>
+<text x="60" y="844" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">actor_username : text</text>
+<text x="60" y="862" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">action : text  e.g. CASE_CREATED</text>
+<text x="60" y="880" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">target_type, target_id</text>
+<text x="60" y="898" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">details : text  (ids only, never case text)</text>
+<text x="60" y="916" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">ip_address : text</text>
+<text x="60" y="934" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">prev_hash : text</text>
+<text x="60" y="952" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">entry_hash : text  SHA-256(prev_hash + row)</text>
+<rect x="560" y="760" width="520" height="130" rx="2" fill="#fff8e6" stroke="#c26a00" stroke-width="1.5"/>
+<text x="576" y="786" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">{append-only}</text>
+<text x="576" y="805" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">Triggers audit_log_no_update and audit_log_no_delete</text>
+<text x="576" y="824" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">abort any UPDATE or DELETE.</text>
+<text x="576" y="843" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">Hash chain: editing or removing a row breaks every later</text>
+<text x="576" y="862" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">hash, so tampering outside the app is still detected.</text>
+<path d="M480,820 L560,820" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M300,740 L300,420" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="312" y="560.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">«records actions of»</text>
+<text x="312" y="574.95" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">by id only, no foreign key</text>
+<text x="312" y="589.9" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">across the two files</text>
+<text x="1110" y="790.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">Both files are ATTACHed to one</text>
+<text x="1110" y="804.95" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">SQLite connection, so a change and</text>
+<text x="1110" y="819.9" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">its audit row commit together.</text>
+</svg>

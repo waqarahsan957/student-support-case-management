@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1530" height="1070" viewBox="0 0 1530 1070">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1f2933" stroke-width="1.4"/></marker><marker id="diamond" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="14" markerHeight="10" orient="auto-start-reverse"><path d="M1,5 L7,1 L13,5 L7,9 z" fill="#1f2933"/></marker></defs>
+<rect width="1530" height="1070" fill="#ffffff"/>
+<text x="28" y="40" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" font-style="normal" text-anchor="start" fill="#1f2933">Data flow diagram, level 1, with trust boundaries</text>
+<path d="M400,82 L400,930" fill="none" stroke="#c92a2a" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="400" y="74" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#c92a2a">TB1  browser | application</text>
+<path d="M1110,82 L1110,930" fill="none" stroke="#c92a2a" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="1110" y="74" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#c92a2a">TB2  application | storage</text>
+<path d="M700,156 L760,156" fill="none" stroke="#52606d" stroke-width="1.3"/>
+<path d="M700,296 L760,296" fill="none" stroke="#52606d" stroke-width="1.3"/>
+<path d="M700,436 L760,436" fill="none" stroke="#52606d" stroke-width="1.3"/>
+<path d="M700,576 L760,576" fill="none" stroke="#52606d" stroke-width="1.3"/>
+<path d="M700,716 L760,716" fill="none" stroke="#52606d" stroke-width="1.3"/>
+<path d="M760,156 L760,850 L820,850" fill="none" stroke="#52606d" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="945" y="800.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#52606d">audit events from 1.0 to 5.0</text>
+<text x="945" y="814.95" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#52606d">(ids and actions only, never case text)</text>
+<rect x="30" y="102.0" width="170" height="56" rx="2" fill="#eef1f4" stroke="#495663" stroke-width="1.5"/>
+<text x="115.0" y="125.55" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600" font-style="normal" text-anchor="middle" fill="#1f2933">Student / Officer /</text>
+<text x="115.0" y="142.45" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600" font-style="normal" text-anchor="middle" fill="#1f2933">Administrator</text>
+<rect x="420" y="93.0" width="280" height="74" rx="12" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<path d="M420,115.0 L700,115.0" fill="none" stroke="#3456c9" stroke-width="1"/>
+<text x="560.0" y="109.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#3456c9">1.0</text>
+<text x="560.0" y="138.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Authenticate and</text>
+<text x="560.0" y="154.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">manage session</text>
+<rect x="1150" y="105.0" width="340" height="50" fill="#fff3df" stroke="none"/>
+<path d="M1490,105.0 L1150,105.0 L1150,155.0 L1490,155.0" fill="none" stroke="#c26a00" stroke-width="1.5"/>
+<path d="M1196,105.0 L1196,155.0" fill="none" stroke="#c26a00" stroke-width="1.5"/>
+<text x="1173" y="135.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#c26a00">D1</text>
+<text x="1206" y="127.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">Users (support.db)</text>
+<text x="1206" y="143.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">password hash, role, lock-out</text>
+<path d="M200,118 L420,118" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="300" y="110" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">username, password</text>
+<path d="M420,142 L200,142" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="300" y="160" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">session cookie or error</text>
+<path d="M700,118 L1150,118" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M700,118 L1150,118" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="925.0" y="110" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">failed attempts, last login</text>
+<path d="M1150,136 L700,136" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1150,136 L700,136" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="925.0" y="151" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">hash, role, lock state</text>
+<rect x="30" y="242.0" width="170" height="56" rx="2" fill="#eef1f4" stroke="#495663" stroke-width="1.5"/>
+<text x="115.0" y="265.55" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600" font-style="normal" text-anchor="middle" fill="#1f2933">Student / Officer /</text>
+<text x="115.0" y="282.45" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600" font-style="normal" text-anchor="middle" fill="#1f2933">Administrator</text>
+<text x="192" y="256.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="end" fill="#1f2933">*</text>
+<rect x="420" y="233.0" width="280" height="74" rx="12" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<path d="M420,255.0 L700,255.0" fill="none" stroke="#3456c9" stroke-width="1"/>
+<text x="560.0" y="249.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#3456c9">2.0</text>
+<text x="560.0" y="278.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Manage cases: submit, view,</text>
+<text x="560.0" y="294.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">status, assign, archive, delete</text>
+<rect x="1150" y="245.0" width="340" height="50" fill="#fff3df" stroke="none"/>
+<path d="M1490,245.0 L1150,245.0 L1150,295.0 L1490,295.0" fill="none" stroke="#c26a00" stroke-width="1.5"/>
+<path d="M1196,245.0 L1196,295.0" fill="none" stroke="#c26a00" stroke-width="1.5"/>
+<text x="1173" y="275.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#c26a00">D2</text>
+<text x="1206" y="267.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">Cases (support.db)</text>
+<text x="1206" y="283.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">subject + description encrypted</text>
+<path d="M200,258 L420,258" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="300" y="250" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">case form, actions</text>
+<path d="M420,282 L200,282" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="300" y="300" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">case pages</text>
+<path d="M700,258 L1150,258" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M700,258 L1150,258" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="925.0" y="250" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#2b8a3e">encrypted case text</text>
+<path d="M1150,276 L700,276" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1150,276 L700,276" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="925.0" y="291" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">ciphertext to decrypt</text>
+<rect x="30" y="382.0" width="170" height="56" rx="2" fill="#eef1f4" stroke="#495663" stroke-width="1.5"/>
+<text x="115.0" y="414.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600" font-style="normal" text-anchor="middle" fill="#1f2933">Student / Officer</text>
+<rect x="420" y="373.0" width="280" height="74" rx="12" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<path d="M420,395.0 L700,395.0" fill="none" stroke="#3456c9" stroke-width="1"/>
+<text x="560.0" y="389.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#3456c9">3.0</text>
+<text x="560.0" y="418.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Exchange messages and</text>
+<text x="560.0" y="434.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">write private staff notes</text>
+<rect x="1150" y="385.0" width="340" height="50" fill="#fff3df" stroke="none"/>
+<path d="M1490,385.0 L1150,385.0 L1150,435.0 L1490,435.0" fill="none" stroke="#c26a00" stroke-width="1.5"/>
+<path d="M1196,385.0 L1196,435.0" fill="none" stroke="#c26a00" stroke-width="1.5"/>
+<text x="1173" y="415.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#c26a00">D2</text>
+<text x="1206" y="407.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">Messages, staff notes (support.db)</text>
+<text x="1206" y="423.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">text encrypted</text>
+<text x="1482" y="399.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="end" fill="#1f2933">*</text>
+<path d="M200,398 L420,398" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="300" y="390" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">message or note</text>
+<path d="M420,422 L200,422" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="300" y="440" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">conversation</text>
+<path d="M700,398 L1150,398" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M700,398 L1150,398" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="925.0" y="390" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#2b8a3e">encrypted text</text>
+<path d="M1150,416 L700,416" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1150,416 L700,416" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="925.0" y="431" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">ciphertext to decrypt</text>
+<rect x="30" y="522.0" width="170" height="56" rx="2" fill="#eef1f4" stroke="#495663" stroke-width="1.5"/>
+<text x="115.0" y="554.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600" font-style="normal" text-anchor="middle" fill="#1f2933">Student / Officer</text>
+<text x="192" y="536.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="end" fill="#1f2933">*</text>
+<rect x="420" y="513.0" width="280" height="74" rx="12" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<path d="M420,535.0 L700,535.0" fill="none" stroke="#3456c9" stroke-width="1"/>
+<text x="560.0" y="529.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#3456c9">4.0</text>
+<text x="560.0" y="558.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Upload and download</text>
+<text x="560.0" y="574.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">evidence files</text>
+<rect x="1150" y="525.0" width="340" height="50" fill="#fff3df" stroke="none"/>
+<path d="M1490,525.0 L1150,525.0 L1150,575.0 L1490,575.0" fill="none" stroke="#c26a00" stroke-width="1.5"/>
+<path d="M1196,525.0 L1196,575.0" fill="none" stroke="#c26a00" stroke-width="1.5"/>
+<text x="1173" y="555.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#c26a00">D3</text>
+<text x="1206" y="547.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">Evidence files (instance/uploads)</text>
+<text x="1206" y="563.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">random names, bytes encrypted</text>
+<path d="M200,538 L420,538" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="300" y="530" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">file upload</text>
+<path d="M420,562 L200,562" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="300" y="580" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">file download</text>
+<path d="M700,538 L1150,538" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M700,538 L1150,538" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="925.0" y="530" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#2b8a3e">encrypted file, SHA-256</text>
+<path d="M1150,556 L700,556" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1150,556 L700,556" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="925.0" y="571" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">encrypted file to check</text>
+<rect x="30" y="662.0" width="170" height="56" rx="2" fill="#eef1f4" stroke="#495663" stroke-width="1.5"/>
+<text x="115.0" y="694.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600" font-style="normal" text-anchor="middle" fill="#1f2933">Administrator</text>
+<rect x="420" y="653.0" width="280" height="74" rx="12" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<path d="M420,675.0 L700,675.0" fill="none" stroke="#3456c9" stroke-width="1"/>
+<text x="560.0" y="669.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#3456c9">5.0</text>
+<text x="560.0" y="706.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Administer user accounts</text>
+<rect x="1150" y="665.0" width="340" height="50" fill="#fff3df" stroke="none"/>
+<path d="M1490,665.0 L1150,665.0 L1150,715.0 L1490,715.0" fill="none" stroke="#c26a00" stroke-width="1.5"/>
+<path d="M1196,665.0 L1196,715.0" fill="none" stroke="#c26a00" stroke-width="1.5"/>
+<text x="1173" y="695.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#c26a00">D1</text>
+<text x="1206" y="695.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">Users (support.db)</text>
+<text x="1482" y="679.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="end" fill="#1f2933">*</text>
+<path d="M200,678 L420,678" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="300" y="670" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">new user, disable, reset</text>
+<path d="M420,702 L200,702" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="300" y="720" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">one-time temporary password</text>
+<path d="M700,678 L1150,678" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M700,678 L1150,678" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="925.0" y="670" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">account, scrypt hash</text>
+<path d="M1150,696 L700,696" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1150,696 L700,696" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="925.0" y="711" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">user list</text>
+<rect x="820" y="825" width="250" height="74" rx="12" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<path d="M820,847 L1070,847" fill="none" stroke="#3456c9" stroke-width="1"/>
+<text x="945.0" y="841" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#3456c9">6.0</text>
+<text x="945.0" y="870.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Record and verify</text>
+<text x="945.0" y="886.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">hash-chained audit events</text>
+<rect x="1150" y="836" width="340" height="50" fill="#fff3df" stroke="none"/>
+<path d="M1490,836 L1150,836 L1150,886 L1490,886" fill="none" stroke="#c26a00" stroke-width="1.5"/>
+<path d="M1196,836 L1196,886" fill="none" stroke="#c26a00" stroke-width="1.5"/>
+<text x="1173" y="866.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#c26a00">D4</text>
+<text x="1206" y="858.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">Audit log (audit.db, separate)</text>
+<text x="1206" y="874.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">append-only: triggers block edits</text>
+<path d="M1070,850 L1150,850" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M1150,876 L1070,876" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1206" y="906" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">6.0 appends rows, reads them to verify</text>
+<rect x="30" y="857" width="170" height="56" rx="2" fill="#eef1f4" stroke="#495663" stroke-width="1.5"/>
+<text x="115.0" y="889.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600" font-style="normal" text-anchor="middle" fill="#1f2933">Administrator</text>
+<text x="192" y="871" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" font-style="normal" text-anchor="end" fill="#1f2933">*</text>
+<path d="M820,885 L200,885" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="560" y="877" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">audit log page, chain status</text>
+<text x="420" y="960.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#2b8a3e">The data key (instance/data.key or DATA_ENCRYPTION_KEY) encrypts every flow into D2 and D3</text>
+<text x="420" y="975.6" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#2b8a3e">before it crosses TB2 (Fernet from the cryptography library). D1 holds only scrypt password hashes.</text>
+<text x="30" y="966" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">* repeated for readability</text>
+<rect x="30" y="1005" width="90" height="30" rx="2" fill="#eef1f4" stroke="#495663" stroke-width="1.5"/>
+<text x="75.0" y="1024.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600" font-style="normal" text-anchor="middle" fill="#1f2933">Entity</text>
+<rect x="140" y="999" width="100" height="42" rx="12" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<path d="M140,1021 L240,1021" fill="none" stroke="#3456c9" stroke-width="1"/>
+<text x="190.0" y="1015" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#3456c9">n.0</text>
+<text x="190.0" y="1036.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#1f2933">Process</text>
+<rect x="260" y="1005" width="140" height="30" fill="#fff3df" stroke="none"/>
+<path d="M400,1005 L260,1005 L260,1035 L400,1035" fill="none" stroke="#c26a00" stroke-width="1.5"/>
+<path d="M306,1005 L306,1035" fill="none" stroke="#c26a00" stroke-width="1.5"/>
+<text x="283" y="1025.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#c26a00">D</text>
+<text x="316" y="1025.0" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">Data store</text>
+<path d="M420,1020 L480,1020" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="450" y="1039" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="middle" fill="#52606d">data flow</text>
+<path d="M510,1020 L570,1020" fill="none" stroke="#c92a2a" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="540" y="1039" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" font-style="normal" text-anchor="middle" fill="#c92a2a">trust boundary</text>
+</svg>
