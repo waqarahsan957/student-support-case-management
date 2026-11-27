@@ -1,4 +1,13 @@
-"""Case actions shared by all roles: view, upload, message, notes, status, assign, archive.
+"""Case actions shared by all roles: view, upload, message, notes, status, assign,
+archive, and the three DELETE operations.
+
+DELETE RULES (each is checked on the server, needs a CSRF token and is audited):
+  student : delete own evidence file while the case is still open
+  student : withdraw (delete) own request while it is New and nobody is assigned,
+            so no officer work or staff notes are ever lost
+  admin   : permanently delete an ARCHIVED case at the end of its retention
+            period (UK GDPR storage limitation). The admin never reads the
+            content; the audit log keeps the case id, never the text.
 
 ACCESS RULES (checked on the server for every request):
   student : only their OWN cases
@@ -66,6 +75,32 @@ def _is_locked(case):
 
 def _back(case_id):
     return redirect(url_for("cases.detail", case_id=case_id))
+
+
+def _confirmed():
+    """Deleting cannot be undone, so the form must carry an explicit tick."""
+    return request.form.get("confirm") == "yes"
+
+
+def _remove_file(stored_name):
+    """Delete an evidence file from disk. stored_name is our own random hex
+    name from the database, never user input, so it cannot escape the folder."""
+    path = os.path.join(current_app.config["UPLOAD_FOLDER"], stored_name)
+    if os.path.isfile(path):
+        os.remove(path)
+
+
+def _delete_case_rows(db, case_id):
+    """Delete a case and everything that belongs to it, children first (the
+    foreign keys would refuse the other order). Returns the file names to
+    remove from disk AFTER the database commit succeeded."""
+    files = [r["stored_name"] for r in db.execute(
+        "SELECT stored_name FROM evidence WHERE case_id = ?", (case_id,)).fetchall()]
+    for table in ("evidence", "messages", "staff_notes"):
+        # Table names come from this fixed tuple, never from the request.
+        db.execute(f"DELETE FROM {table} WHERE case_id = ?", (case_id,))
+    db.execute("DELETE FROM cases WHERE id = ?", (case_id,))
+    return files
 
 
 @bp.route("/case/<int:case_id>")
@@ -187,6 +222,50 @@ def download(evidence_id):
                      download_name=item["original_name"])
 
 
+@bp.route("/evidence/<int:evidence_id>/delete", methods=["POST"])
+@login_required
+@role_required("student")
+def delete_evidence(evidence_id):
+    db = get_db()
+    item = db.execute("SELECT * FROM evidence WHERE id = ?", (evidence_id,)).fetchone()
+    if item is None:
+        abort(404)
+    case = load_case(item["case_id"])          # must be the student's own case
+    if item["uploader_id"] != g.user["id"]:    # and a file they uploaded themselves
+        audit.log("ACCESS_DENIED", "evidence", evidence_id, "not the uploader")
+        abort(404)
+    if _is_locked(case):
+        flash("This case is closed, so its evidence can no longer be changed.", "error")
+        return _back(case["id"])
+    db.execute("DELETE FROM evidence WHERE id = ?", (evidence_id,))
+    db.execute("UPDATE cases SET updated_at = ? WHERE id = ?", (utcnow(), case["id"]))
+    audit.log("EVIDENCE_DELETED", "case", case["id"], f"evidence_id={evidence_id}")  # commits
+    _remove_file(item["stored_name"])
+    flash("File deleted.", "ok")
+    return _back(case["id"])
+
+
+@bp.route("/case/<int:case_id>/withdraw", methods=["POST"])
+@login_required
+@role_required("student")
+def withdraw(case_id):
+    case = load_case(case_id)                  # own case only, else 404
+    if case["status"] != "New" or case["assigned_officer_id"] is not None or case["is_archived"]:
+        flash("This request is already being handled, so it can no longer be withdrawn. "
+              "Send your officer a message instead.", "error")
+        return _back(case_id)
+    if not _confirmed():
+        flash("Tick the box to confirm you want to withdraw this request.", "error")
+        return _back(case_id)
+    db = get_db()
+    files = _delete_case_rows(db, case_id)
+    audit.log("CASE_WITHDRAWN", "case", case_id, f"files_removed={len(files)}")  # commits
+    for name in files:
+        _remove_file(name)
+    flash("Your request has been withdrawn and deleted.", "ok")
+    return redirect(url_for("views.student_dashboard"))
+
+
 # -------------------------------------------------- student + officer chat ---
 @bp.route("/case/<int:case_id>/message", methods=["POST"])
 @login_required
@@ -293,3 +372,24 @@ def archive(case_id):
     audit.log("CASE_ARCHIVED", "case", case_id)
     flash("Case archived (kept for the retention period, now read-only).", "ok")
     return _back(case_id)
+
+
+@bp.route("/case/<int:case_id>/delete", methods=["POST"])
+@login_required
+@role_required("admin")
+def delete_case(case_id):
+    case = load_case(case_id)
+    if not case["is_archived"]:
+        flash("Only archived cases can be deleted. Close and archive the case first.", "error")
+        return _back(case_id)
+    if not _confirmed():
+        flash("Tick the box to confirm the permanent deletion.", "error")
+        return _back(case_id)
+    db = get_db()
+    files = _delete_case_rows(db, case_id)
+    audit.log("CASE_DELETED", "case", case_id,
+              f"end of retention; files_removed={len(files)}")  # commits
+    for name in files:
+        _remove_file(name)
+    flash(f"Case SC-{case_id:05d} was permanently deleted. The audit log keeps a record.", "ok")
+    return redirect(url_for("views.admin_cases"))

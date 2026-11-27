@@ -55,6 +55,17 @@
     </div>
     {% endif %}
     {% endif %}
+    {% if case['is_archived'] %}
+    <div class="card">
+      <h2>Delete permanently</h2>
+      <p class="small muted">Use this only when the retention period has ended. The case, its messages, notes and files are removed for good. The audit log keeps the case number and who deleted it.</p>
+      <form method="post" action="{{ url_for('cases.delete_case', case_id=case['id']) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="confirm-check"><input type="checkbox" name="confirm" value="yes" required> I understand this cannot be undone</label>
+        <button class="btn danger" type="submit">Delete case</button>
+      </form>
+    </div>
+    {% endif %}
   </aside>
 </div>
 
@@ -157,12 +168,20 @@
       {% if evidence %}
       <div class="file-tiles">
         {% for e in evidence %}
-        <a class="file-tile" href="{{ url_for('cases.download', evidence_id=e['id']) }}">
-          <span class="file-tile-ico">{{ icon('file') }}</span>
-          <span class="file-tile-name">{{ e['original_name'] }}</span>
-          <span class="muted small">{{ (e['size_bytes'] / 1024)|round(1) }} KB</span>
-          <span class="muted small mono" title="SHA-256 fingerprint">{{ e['sha256'][:10] }}…</span>
-        </a>
+        <div class="file-cell">
+          <a class="file-tile" href="{{ url_for('cases.download', evidence_id=e['id']) }}">
+            <span class="file-tile-ico">{{ icon('file') }}</span>
+            <span class="file-tile-name">{{ e['original_name'] }}</span>
+            <span class="muted small">{{ (e['size_bytes'] / 1024)|round(1) }} KB</span>
+            <span class="muted small mono" title="SHA-256 fingerprint">{{ e['sha256'][:10] }}…</span>
+          </a>
+          {% if role == 'student' and not locked and e['uploader_id'] == g.user['id'] %}
+          <form method="post" action="{{ url_for('cases.delete_evidence', evidence_id=e['id']) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn secondary small" type="submit" aria-label="Delete {{ e['original_name'] }}">Delete file</button>
+          </form>
+          {% endif %}
+        </div>
         {% endfor %}
       </div>
       {% else %}
@@ -180,6 +199,18 @@
       </form>
       {% endif %}
     </section>
+
+    {% if role == 'student' and case['status'] == 'New' and not case['assigned_officer_id'] and not case['is_archived'] %}
+    <section class="ws-panel">
+      <header class="ws-panel-head"><h2>Withdraw request</h2></header>
+      <p class="muted small">No officer has picked this up yet, so you can still withdraw it. Your request, messages and files will be deleted.</p>
+      <form method="post" action="{{ url_for('cases.withdraw', case_id=case['id']) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="confirm-check"><input type="checkbox" name="confirm" value="yes" required> I want to withdraw and delete this request</label>
+        <button class="btn danger" type="submit">Withdraw request</button>
+      </form>
+    </section>
+    {% endif %}
   </div>
 
   {% if role == 'officer' %}
