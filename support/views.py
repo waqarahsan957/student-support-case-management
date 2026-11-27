@@ -4,7 +4,7 @@ from flask import (
 )
 from werkzeug.security import generate_password_hash
 
-from . import audit, security
+from . import audit, security, stats as overview_stats
 from .auth import login_required, role_required
 from .constants import CATEGORIES, STATUSES
 from .db import get_db, utcnow
@@ -26,6 +26,37 @@ def _status_counts(rows):
     for r in rows:
         counts[r["status"]] += 1
     return counts
+
+
+def _category_counts(rows):
+    counts = {c: 0 for c in CATEGORIES}
+    for r in rows:
+        if r["category"] in counts:
+            counts[r["category"]] += 1
+    return [(name, n) for name, n in counts.items() if n > 0]
+
+
+def _status_segments(counts):
+    """SVG widths for the status mix bar (attributes, not style=)."""
+    total = sum(counts.values())
+    if total <= 0:
+        return [], 0
+    segments = []
+    x = 0.0
+    for status in STATUSES:
+        n = counts[status]
+        if n <= 0:
+            continue
+        width = round(n / total * 100, 2)
+        segments.append({
+            "slug": status.lower().replace(" ", "-"),
+            "x": round(x, 2),
+            "width": width,
+            "label": status,
+            "count": n,
+        })
+        x += width
+    return segments, total
 
 
 # ---------------------------------------------------------------- profile ---
@@ -58,7 +89,33 @@ def profile():
 def student_dashboard():
     rows = get_db().execute(LIST_SQL + " WHERE c.student_user_id = ? ORDER BY c.updated_at DESC",
                             (g.user["id"],)).fetchall()
-    return render_template("student_dashboard.html", cases=rows, counts=_status_counts(rows))
+    counts = _status_counts(rows)
+    segments, total = _status_segments(counts)
+    open_n = total - counts["Closed"]
+    awaiting = [r for r in rows if r["status"] == "Awaiting Student"]
+    unassigned = [r for r in rows if r["assigned_officer_id"] is None and r["status"] != "Closed"]
+    # Whitelist only: ignore unknown filter values
+    active_filter = request.args.get("filter", "")
+    if active_filter == "unassigned":
+        board_cases = unassigned
+    elif active_filter == "awaiting":
+        board_cases = awaiting
+    else:
+        active_filter = ""
+        board_cases = rows
+    return render_template(
+        "student_dashboard.html",
+        cases=board_cases,
+        all_cases=rows,
+        counts=counts,
+        segments=segments,
+        total=total,
+        open_n=open_n,
+        awaiting=awaiting,
+        categories=_category_counts(rows),
+        unassigned_n=len(unassigned),
+        active_filter=active_filter,
+    )
 
 
 @bp.route("/student/new", methods=["GET", "POST"])
@@ -97,8 +154,22 @@ def officer_dashboard():
         sql += " AND c.status = ?"
         params.append(status)
     rows = get_db().execute(sql + " ORDER BY c.updated_at DESC", params).fetchall()
-    return render_template("officer_dashboard.html", cases=rows, counts=_status_counts(all_rows),
-                           statuses=STATUSES, active_status=status if status in STATUSES else "")
+    counts = _status_counts(all_rows)
+    segments, total = _status_segments(counts)
+    needs_action = [r for r in all_rows if r["status"] in ("New", "In Progress")]
+    waiting_student = [r for r in all_rows if r["status"] == "Awaiting Student"]
+    return render_template(
+        "officer_dashboard.html",
+        cases=rows,
+        counts=counts,
+        segments=segments,
+        total=total,
+        needs_action=needs_action,
+        waiting_student=waiting_student,
+        categories=_category_counts(all_rows),
+        statuses=STATUSES,
+        active_status=status if status in STATUSES else "",
+    )
 
 
 # ------------------------------------------------------------------ admin ---
@@ -107,36 +178,71 @@ def officer_dashboard():
 @role_required("admin")
 def admin_dashboard():
     db = get_db()
-    stats = {
-        "students": db.execute("SELECT COUNT(*) FROM users WHERE role='student' AND is_active=1").fetchone()[0],
-        "officers": db.execute("SELECT COUNT(*) FROM users WHERE role='officer' AND is_active=1").fetchone()[0],
-        "open": db.execute("SELECT COUNT(*) FROM cases WHERE status != 'Closed'").fetchone()[0],
-        "unassigned": db.execute(
-            "SELECT COUNT(*) FROM cases WHERE assigned_officer_id IS NULL AND status != 'Closed'").fetchone()[0],
-    }
-    recent = db.execute(LIST_SQL + " WHERE c.assigned_officer_id IS NULL AND c.status != 'Closed' "
-                        "ORDER BY c.submitted_at ASC LIMIT 10").fetchall()
-    ok, rows, _bad = audit.verify_chain()
-    return render_template("admin_dashboard.html", stats=stats, unassigned=recent,
-                           chain_ok=ok, chain_rows=rows)
+    recent = db.execute(
+        LIST_SQL + " WHERE c.assigned_officer_id IS NULL AND c.status != 'Closed' "
+        "ORDER BY c.submitted_at ASC LIMIT 10"
+    ).fetchall()
+    ok, chain_rows, _bad = audit.verify_chain()
+    pipeline, pipeline_total = overview_stats.status_pipeline()
+    mosaic, mosaic_total = overview_stats.category_mosaic()
+    return render_template(
+        "admin_dashboard.html",
+        stats=overview_stats.case_totals(),
+        pulse=overview_stats.intake_pulse(14),
+        pipeline=pipeline,
+        pipeline_total=pipeline_total,
+        mosaic=mosaic,
+        mosaic_total=mosaic_total,
+        officers=overview_stats.officer_load(),
+        security=overview_stats.security_meters(),
+        unassigned=recent,
+        chain_ok=ok,
+        chain_rows=chain_rows,
+    )
 
 
 @bp.route("/admin/cases")
 @login_required
 @role_required("admin")
 def admin_cases():
-    rows = get_db().execute(LIST_SQL + " ORDER BY c.updated_at DESC").fetchall()
-    return render_template("admin_cases.html", cases=rows)
+    # Whitelist filters only (never put raw user text into SQL).
+    active_filter = request.args.get("filter", "")
+    sql = LIST_SQL
+    params = []
+    title = "All cases"
+    if active_filter == "open":
+        sql += " WHERE c.status != 'Closed'"
+        title = "Open cases"
+    elif active_filter == "closed":
+        sql += " WHERE c.status = 'Closed'"
+        title = "Closed cases"
+    elif active_filter == "unassigned":
+        sql += " WHERE c.assigned_officer_id IS NULL AND c.status != 'Closed'"
+        title = "Unassigned cases"
+    else:
+        active_filter = ""
+    rows = get_db().execute(sql + " ORDER BY c.updated_at DESC", params).fetchall()
+    return render_template(
+        "admin_cases.html", cases=rows, active_filter=active_filter, list_title=title,
+    )
 
 
 @bp.route("/admin/users")
 @login_required
 @role_required("admin")
 def admin_users():
-    rows = get_db().execute(
-        "SELECT id, username, full_name, email, role, student_id, is_active, last_login_at "
-        "FROM users ORDER BY role, full_name").fetchall()
-    return render_template("admin_users.html", users=rows)
+    role_filter = request.args.get("role", "")
+    if role_filter not in ("student", "officer", "admin"):
+        role_filter = ""
+    sql = ("SELECT id, username, full_name, email, role, student_id, is_active, last_login_at "
+           "FROM users")
+    params = []
+    if role_filter:
+        sql += " WHERE role = ?"
+        params.append(role_filter)
+    sql += " ORDER BY role, full_name"
+    rows = get_db().execute(sql, params).fetchall()
+    return render_template("admin_users.html", users=rows, role_filter=role_filter)
 
 
 @bp.route("/admin/users/new", methods=["GET", "POST"])
