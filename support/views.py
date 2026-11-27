@@ -328,8 +328,8 @@ def admin_audit():
         page = 1
     per_page = 50
     db = get_db()
-    total = db.execute("SELECT COUNT(*) FROM audit_log").fetchone()[0]
-    rows = db.execute("SELECT * FROM audit_log ORDER BY id DESC LIMIT ? OFFSET ?",
+    total = db.execute("SELECT COUNT(*) FROM audit.audit_log").fetchone()[0]
+    rows = db.execute("SELECT * FROM audit.audit_log ORDER BY id DESC LIMIT ? OFFSET ?",
                       (per_page, (page - 1) * per_page)).fetchall()
     ok, count, bad_id = audit.verify_chain()
     return render_template("admin_audit.html", rows=rows, page=page, total=total,

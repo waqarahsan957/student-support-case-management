@@ -36,19 +36,22 @@ CASES = [
 def main():
     reset = "--reset" in sys.argv
     app = create_app()
+    if reset:
+        # The audit database refuses DELETE (append-only), so a reset removes
+        # both database files and the uploads, then builds fresh ones.
+        for path in (app.config["DATABASE"], app.config["AUDIT_DATABASE"]):
+            if os.path.exists(path):
+                os.remove(path)
+        folder = app.config["UPLOAD_FOLDER"]
+        if os.path.isdir(folder):
+            for name in os.listdir(folder):
+                os.remove(os.path.join(folder, name))
+        app = create_app()
     with app.app_context():
         db = get_db()
-        if db.execute("SELECT COUNT(*) FROM users").fetchone()[0] and not reset:
+        if db.execute("SELECT COUNT(*) FROM users").fetchone()[0]:
             print("Database already has users. Use  python seed.py --reset  to start again.")
             return
-        if reset:
-            for table in ("audit_log", "evidence", "messages", "staff_notes", "cases", "users"):
-                db.execute(f"DELETE FROM {table}")
-            db.commit()
-            folder = app.config["UPLOAD_FOLDER"]
-            if os.path.isdir(folder):
-                for name in os.listdir(folder):
-                    os.remove(os.path.join(folder, name))
 
         print("\nDemo accounts (passwords are shown ONCE - copy them now):\n")
         ids = {}
