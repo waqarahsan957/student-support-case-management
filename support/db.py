@@ -1,4 +1,18 @@
-"""Database access (SQLite).
+"""Database access (SQLite), split into TWO separate database files.
+
+  support.db  operational data: users, cases, messages, staff notes, evidence
+  audit.db    the audit trail only (attached to the same connection as "audit")
+
+Why separate?
+- Different purpose and lifetime: case data can be archived or deleted under
+  the retention policy, while the audit trail must be kept and never edited.
+- Separate file = separate permissions, backups and storage. The audit file
+  can be copied to write-once storage without copying any case content.
+- Inside audit.db, triggers refuse every UPDATE and DELETE, so the log is
+  append-only even if a bug in the app tried to change it.
+- Both files are ATTACHed to one connection, so a business change and its
+  audit row are committed together (SQLite commits attached databases
+  atomically): there is never a change without its audit record.
 
 Security notes
 - Every query in this project uses ? placeholders (parameterised queries), so
@@ -80,9 +94,20 @@ CREATE TABLE IF NOT EXISTS evidence (
     uploaded_at   TEXT NOT NULL
 );
 
+CREATE INDEX IF NOT EXISTS idx_cases_student  ON cases(student_user_id);
+CREATE INDEX IF NOT EXISTS idx_cases_officer  ON cases(assigned_officer_id);
+CREATE INDEX IF NOT EXISTS idx_messages_case  ON messages(case_id);
+CREATE INDEX IF NOT EXISTS idx_notes_case     ON staff_notes(case_id);
+CREATE INDEX IF NOT EXISTS idx_evidence_case  ON evidence(case_id);
+"""
+
+# Lives in the separate audit.db file. actor_id is deliberately NOT a foreign
+# key: SQLite cannot link tables in different files, and the log must keep its
+# rows even for users who no longer exist.
+AUDIT_SCHEMA = """
 -- Append-only audit trail. Each row stores a hash of the previous row, so
 -- editing or deleting an old row breaks the chain and is detectable.
-CREATE TABLE IF NOT EXISTS audit_log (
+CREATE TABLE IF NOT EXISTS audit.audit_log (
     id             INTEGER PRIMARY KEY AUTOINCREMENT,
     ts             TEXT NOT NULL,
     actor_id       INTEGER,
@@ -96,11 +121,14 @@ CREATE TABLE IF NOT EXISTS audit_log (
     entry_hash     TEXT NOT NULL
 );
 
-CREATE INDEX IF NOT EXISTS idx_cases_student  ON cases(student_user_id);
-CREATE INDEX IF NOT EXISTS idx_cases_officer  ON cases(assigned_officer_id);
-CREATE INDEX IF NOT EXISTS idx_messages_case  ON messages(case_id);
-CREATE INDEX IF NOT EXISTS idx_notes_case     ON staff_notes(case_id);
-CREATE INDEX IF NOT EXISTS idx_evidence_case  ON evidence(case_id);
+-- The database itself refuses changes to existing audit rows.
+CREATE TRIGGER IF NOT EXISTS audit.audit_log_no_update
+BEFORE UPDATE ON audit_log
+BEGIN SELECT RAISE(ABORT, 'audit log is append-only'); END;
+
+CREATE TRIGGER IF NOT EXISTS audit.audit_log_no_delete
+BEFORE DELETE ON audit_log
+BEGIN SELECT RAISE(ABORT, 'audit log is append-only'); END;
 """
 
 
@@ -114,6 +142,8 @@ def get_db():
         conn = sqlite3.connect(current_app.config["DATABASE"])
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA foreign_keys = ON")
+        # The file path comes from our own configuration, never from users.
+        conn.execute("ATTACH DATABASE ? AS audit", (current_app.config["AUDIT_DATABASE"],))
         g.db = conn
     return g.db
 
@@ -127,7 +157,23 @@ def close_db(exc=None):
 def init_db():
     conn = get_db()
     conn.executescript(SCHEMA)
+    conn.executescript(AUDIT_SCHEMA)
+    _move_old_audit_log(conn)
     conn.commit()
+
+
+def _move_old_audit_log(conn):
+    """Older versions kept audit_log inside support.db. Copy those rows into
+    audit.db unchanged (so the hash chain still verifies), then drop the old
+    table. Runs once; afterwards there is nothing to move."""
+    old = conn.execute(
+        "SELECT 1 FROM main.sqlite_master WHERE type = 'table' AND name = 'audit_log'").fetchone()
+    if old is None:
+        return
+    already = conn.execute("SELECT COUNT(*) FROM audit.audit_log").fetchone()[0]
+    if already == 0:
+        conn.execute("INSERT INTO audit.audit_log SELECT * FROM main.audit_log ORDER BY id")
+    conn.execute("DROP TABLE main.audit_log")
 
 
 def init_app(app):

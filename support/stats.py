@@ -127,7 +127,7 @@ def security_meters():
     since = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d %H:%M:%S")
     def count(action):
         return db.execute(
-            "SELECT COUNT(*) FROM audit_log WHERE action = ? AND ts >= ?",
+            "SELECT COUNT(*) FROM audit.audit_log WHERE action = ? AND ts >= ?",
             (action, since),
         ).fetchone()[0]
     return {

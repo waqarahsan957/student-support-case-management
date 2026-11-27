@@ -47,6 +47,10 @@ def create_app(test_config=None):
     )
     if test_config:
         app.config.update(test_config)
+    # The audit trail is a separate database file, kept next to the main one
+    # unless a different place is configured (for example write-once storage).
+    app.config.setdefault("AUDIT_DATABASE", os.environ.get("AUDIT_DATABASE") or os.path.join(
+        os.path.dirname(app.config["DATABASE"]) or ".", "audit.db"))
     app.config["SECRET_KEY"] = app.config.get("SECRET_KEY") or _load_secret_key(app.instance_path)
 
     crypto.init_app(app)  # loads the data encryption key (separate from SECRET_KEY)

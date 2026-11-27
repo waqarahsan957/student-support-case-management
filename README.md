@@ -38,9 +38,10 @@ Start again from scratch: `python seed.py --reset`
 | Object-level access control (own case / assigned case / admin metadata only), uploads, notes | `support/cases.py` |
 | Encryption at rest (Fernet from the `cryptography` library) for case subject, description, messages, staff notes and evidence files | `support/crypto.py` |
 | Hash-chained, tamper-evident audit log | `support/audit.py` |
+| Two separate databases: `support.db` (case data) and `audit.db` (append-only audit trail, edits and deletes blocked by triggers) | `support/db.py` |
 | Parameterised SQL + CHECK constraints | `support/db.py` |
 | Dashboards, user management, audit page | `support/views.py` |
-| 70 automated tests | `tests/` |
+| 78 automated tests | `tests/` |
 | Full report (requirements, STRIDE, ethics, risk) | `docs/Security_Report.docx` |
 
 ## Project layout
@@ -65,4 +66,4 @@ docs/                   report, trust-boundary diagram, guides
 3. Set `SECRET_KEY` as an environment variable, or let the app create `instance/secret_key` (never commit it).
 4. Set `DATA_ENCRYPTION_KEY` as an environment variable, or let the app create `instance/data.key` (never commit it). **Back this key up separately from the database.** If it is lost, encrypted case text and evidence files cannot be recovered. Generate one with `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
 5. Keep backups of the `instance/` folder encrypted as well, and store the key in a different place from the backups.
-6. Periodically copy the newest audit-log hash to another system.
+6. The audit trail is a separate file (`instance/audit.db`). Set `AUDIT_DATABASE` to keep it on different, ideally write-once, storage, and periodically copy the newest audit-log hash to another system.

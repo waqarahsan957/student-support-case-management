@@ -33,17 +33,19 @@ def log(action, target_type=None, target_id=None, details="", actor=None):
     ts = utcnow()
     details = (details or "")[:500]
 
-    last = db.execute("SELECT entry_hash FROM audit_log ORDER BY id DESC LIMIT 1").fetchone()
+    last = db.execute("SELECT entry_hash FROM audit.audit_log ORDER BY id DESC LIMIT 1").fetchone()
     prev_hash = last["entry_hash"] if last else GENESIS
     entry_hash = _hash(prev_hash, ts, actor_id, actor_username, action,
                        target_type, target_id, details, ip)
     db.execute(
-        "INSERT INTO audit_log (ts, actor_id, actor_username, action, target_type, "
+        "INSERT INTO audit.audit_log (ts, actor_id, actor_username, action, target_type, "
         "target_id, details, ip_address, prev_hash, entry_hash) VALUES (?,?,?,?,?,?,?,?,?,?)",
         (ts, actor_id, actor_username, action, target_type, target_id, details, ip,
          prev_hash, entry_hash),
     )
-    db.commit()  # also commits the business change that was just made
+    # One commit saves the business change AND its audit row, in both
+    # database files, together (atomic commit across attached databases).
+    db.commit()
 
 
 def verify_chain():
@@ -51,7 +53,7 @@ def verify_chain():
     db = get_db()
     prev = GENESIS
     count = 0
-    for row in db.execute("SELECT * FROM audit_log ORDER BY id ASC"):
+    for row in db.execute("SELECT * FROM audit.audit_log ORDER BY id ASC"):
         count += 1
         expected = _hash(row["prev_hash"], row["ts"], row["actor_id"], row["actor_username"],
                          row["action"], row["target_type"], row["target_id"],
