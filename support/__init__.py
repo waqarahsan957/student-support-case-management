@@ -4,6 +4,7 @@ import secrets
 from datetime import timedelta
 
 from flask import Flask, g, redirect, render_template, url_for
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from . import audit, auth, cases, crypto, db, security, views
 from .constants import CATEGORIES, STATUSES
@@ -52,6 +53,13 @@ def create_app(test_config=None):
     app.config.setdefault("AUDIT_DATABASE", os.environ.get("AUDIT_DATABASE") or os.path.join(
         os.path.dirname(app.config["DATABASE"]) or ".", "audit.db"))
     app.config["SECRET_KEY"] = app.config.get("SECRET_KEY") or _load_secret_key(app.instance_path)
+
+    # Behind a reverse proxy (Nginx, Caddy) set TRUST_PROXY=1 so the app sees the
+    # real client IP (for the audit log) and that the request came over HTTPS.
+    # Only ONE proxy hop is trusted. Leave it off when the app is reached
+    # directly, otherwise a client could fake its IP with an X-Forwarded-For header.
+    if os.environ.get("TRUST_PROXY", "0") == "1" or app.config.get("TRUST_PROXY"):
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
     crypto.init_app(app)  # loads the data encryption key (separate from SECRET_KEY)
     db.init_app(app)

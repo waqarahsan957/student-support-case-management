@@ -33,6 +33,13 @@ def log(action, target_type=None, target_id=None, details="", actor=None):
     ts = utcnow()
     details = (details or "")[:500]
 
+    # Take the write lock BEFORE reading the previous hash. Otherwise two
+    # requests running at the same time (threaded or multi-worker server) could
+    # both read the same prev_hash and fork the chain. BEGIN IMMEDIATE locks
+    # every attached database, so audit rows are written strictly one at a time.
+    # If the request already changed data, its transaction holds the lock already.
+    if not db.in_transaction:
+        db.execute("BEGIN IMMEDIATE")
     last = db.execute("SELECT entry_hash FROM audit.audit_log ORDER BY id DESC LIMIT 1").fetchone()
     prev_hash = last["entry_hash"] if last else GENESIS
     entry_hash = _hash(prev_hash, ts, actor_id, actor_username, action,
