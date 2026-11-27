@@ -1,5 +1,9 @@
 """Authentication, session and password tests (STRIDE: Spoofing, Elevation)."""
+import pytest
+
 from support.db import get_db
+
+pytestmark = pytest.mark.integration
 
 
 def test_login_redirects_each_role(app, make_client, helpers):

@@ -1,5 +1,9 @@
 """Role-based access control and object-level authorisation (STRIDE: Elevation, Info disclosure)."""
+import pytest
+
 from support.db import get_db
+
+pytestmark = pytest.mark.integration
 
 
 def test_student_cannot_open_staff_or_admin_pages(app, make_client, helpers):

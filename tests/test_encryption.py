@@ -9,9 +9,13 @@ import os
 import stat
 
 from cryptography.fernet import Fernet
+import pytest
 
 from support import create_app, crypto
 from support.db import get_db, utcnow
+
+pytestmark = pytest.mark.integration
+
 
 PDF = b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\n%%EOF"
 SECRET_TEXT = "I-AM-A-PRIVATE-WELLBEING-DETAIL"

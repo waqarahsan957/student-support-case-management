@@ -9,8 +9,13 @@ Every test checks the rule from the server side, not just the hidden button.
 import io
 import os
 
+import pytest
+
 from support import audit, crypto
 from support.db import get_db, utcnow
+
+pytestmark = pytest.mark.integration
+
 
 PDF = b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\n%%EOF"
 
