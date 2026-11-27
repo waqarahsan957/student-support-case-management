@@ -36,12 +36,13 @@ Start again from scratch: `python seed.py --reset`
 | Password hashing (scrypt), lock-out, session handling, role decorators | `support/auth.py` |
 | CSRF protection, security headers, input validation, password policy, upload content checks | `support/security.py` |
 | Object-level access control (own case / assigned case / admin metadata only), uploads, notes | `support/cases.py` |
+| Secure deletes: student deletes own file (open case) or withdraws a New unassigned request; admin deletes archived cases at end of retention. Server-side rules, confirmation tick, CSRF, audit entry | `support/cases.py` |
 | Encryption at rest (Fernet from the `cryptography` library) for case subject, description, messages, staff notes and evidence files | `support/crypto.py` |
 | Hash-chained, tamper-evident audit log | `support/audit.py` |
 | Two separate databases: `support.db` (case data) and `audit.db` (append-only audit trail, edits and deletes blocked by triggers) | `support/db.py` |
 | Parameterised SQL + CHECK constraints | `support/db.py` |
 | Dashboards, user management, audit page | `support/views.py` |
-| 78 automated tests | `tests/` |
+| 94 automated tests | `tests/` |
 | Full report (requirements, STRIDE, ethics, risk) | `docs/Security_Report.docx` |
 
 ## Project layout
