@@ -8,8 +8,11 @@ Unauthorised access returns 404 (not 403) so attackers cannot discover which
 case numbers exist (prevents IDOR enumeration), and the attempt is logged.
 """
 import hashlib
+import io
 import os
 import uuid
+
+from cryptography.fernet import InvalidToken
 
 from flask import (
     Blueprint, abort, current_app, flash, g, redirect, render_template,
@@ -17,7 +20,7 @@ from flask import (
 )
 from werkzeug.utils import secure_filename
 
-from . import audit, security
+from . import audit, crypto, security
 from .auth import login_required, role_required
 from .constants import (
     ALLOWED_EXTENSIONS, MAX_FILE_BYTES, MAX_FILES_PER_CASE, MAX_MESSAGE,
@@ -49,6 +52,11 @@ def load_case(case_id):
     if not allowed:
         audit.log("ACCESS_DENIED", "case", case_id, "object-level access refused")
         abort(404)
+    case = dict(case)
+    case["subject"] = crypto.decrypt_text(case["subject"])
+    # Least privilege: the description is only decrypted for the student and
+    # the assigned officer. For an admin it is never turned back into text.
+    case["description"] = None if role == "admin" else crypto.decrypt_text(case["description"])
     return case
 
 
@@ -71,15 +79,15 @@ def detail(case_id):
     if role in ("officer", "admin"):
         audit.log("CASE_VIEWED", "case", case_id)
     if role != "admin":
-        ctx["messages"] = db.execute(
+        ctx["messages"] = crypto.decrypt_rows(db.execute(
             "SELECT m.*, u.full_name, u.role FROM messages m JOIN users u ON u.id = m.sender_id "
-            "WHERE m.case_id = ? ORDER BY m.id", (case_id,)).fetchall()
+            "WHERE m.case_id = ? ORDER BY m.id", (case_id,)).fetchall(), ("body",))
         ctx["evidence"] = db.execute(
             "SELECT * FROM evidence WHERE case_id = ? ORDER BY id", (case_id,)).fetchall()
     if role == "officer":
-        ctx["notes"] = db.execute(
+        ctx["notes"] = crypto.decrypt_rows(db.execute(
             "SELECT n.*, u.full_name FROM staff_notes n JOIN users u ON u.id = n.officer_id "
-            "WHERE n.case_id = ? ORDER BY n.id", (case_id,)).fetchall()
+            "WHERE n.case_id = ? ORDER BY n.id", (case_id,)).fetchall(), ("note",))
     if role == "admin":
         ctx["officers"] = db.execute(
             "SELECT id, full_name FROM users WHERE role = 'officer' AND is_active = 1 "
@@ -127,11 +135,13 @@ def upload(case_id):
 
     # Random stored name, outside the web root: the user's filename never
     # touches the filesystem path (stops path traversal and script execution).
+    # The bytes are ENCRYPTED before they are written, so a copied uploads
+    # folder is useless without the key.
     stored_name = uuid.uuid4().hex
     folder = current_app.config["UPLOAD_FOLDER"]
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, stored_name), "xb") as fh:
-        fh.write(data)
+        fh.write(crypto.encrypt_bytes(data))
 
     display_name = secure_filename(file.filename) or f"evidence.{ext}"
     now = utcnow()
@@ -160,8 +170,20 @@ def download(evidence_id):
     path = os.path.join(current_app.config["UPLOAD_FOLDER"], item["stored_name"])
     if not os.path.isfile(path):
         abort(404)
+    with open(path, "rb") as fh:
+        stored = fh.read()
+    # Decrypt, then compare with the SHA-256 taken at upload time. Either check
+    # failing means the file on disk was changed, so it is not handed out.
+    try:
+        data = crypto.decrypt_bytes(stored)
+    except InvalidToken:
+        data = None
+    if data is None or hashlib.sha256(data).hexdigest() != item["sha256"]:
+        audit.log("EVIDENCE_INTEGRITY_FAILED", "evidence", evidence_id, f"case_id={item['case_id']}")
+        flash("This file failed its integrity check and cannot be downloaded.", "error")
+        return _back(item["case_id"])
     audit.log("EVIDENCE_DOWNLOADED", "evidence", evidence_id, f"case_id={item['case_id']}")
-    return send_file(path, mimetype=item["mime_type"], as_attachment=True,
+    return send_file(io.BytesIO(data), mimetype=item["mime_type"], as_attachment=True,
                      download_name=item["original_name"])
 
 
@@ -181,7 +203,7 @@ def message(case_id):
     now = utcnow()
     db = get_db()
     cur = db.execute("INSERT INTO messages (case_id, sender_id, body, created_at) VALUES (?,?,?,?)",
-                     (case_id, g.user["id"], body, now))
+                     (case_id, g.user["id"], crypto.encrypt_text(body), now))
     db.execute("UPDATE cases SET updated_at = ? WHERE id = ?", (now, case_id))
     audit.log("MESSAGE_SENT", "case", case_id, f"message_id={cur.lastrowid}")
     flash("Message sent.", "ok")
@@ -224,7 +246,7 @@ def add_note(case_id):
     now = utcnow()
     db = get_db()
     cur = db.execute("INSERT INTO staff_notes (case_id, officer_id, note, created_at) VALUES (?,?,?,?)",
-                     (case_id, g.user["id"], note, now))
+                     (case_id, g.user["id"], crypto.encrypt_text(note), now))
     db.execute("UPDATE cases SET updated_at = ? WHERE id = ?", (now, case_id))
     audit.log("NOTE_ADDED", "case", case_id, f"note_id={cur.lastrowid}")
     flash("Internal note saved.", "ok")
