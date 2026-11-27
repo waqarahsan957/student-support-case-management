@@ -2,9 +2,12 @@
 # so a change that breaks a security rule is caught before it is merged.
 name: tests
 
+# Pull requests are tested before merging, and main is tested again after the
+# merge. Feature branch pushes are not tested separately, because their pull
+# request already runs the same checks (this avoids every run happening twice).
 on:
   push:
-    branches: [main, "feature/**"]
+    branches: [main]
   pull_request:
     branches: [main]
 
