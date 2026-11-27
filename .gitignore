@@ -17,3 +17,6 @@ docs/STEP_BY_STEP_GUIDE_URDU.md
 # University assessment PDFs (not ours to publish)
 COM7033*.pdf
 docs/COM7033*.pdf
+
+# LibreOffice lock files (created while a document is open)
+.~lock.*
