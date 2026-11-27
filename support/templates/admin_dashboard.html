@@ -1,21 +1,41 @@
 {% extends "base.html" %}
-{% from "_macros.html" import case_table, icon %}
+{% from "_macros.html" import avatar, icon, status_badge %}
 {% block title %}Admin overview{% endblock %}
 {% block content %}
-<section class="hero">
+<section class="dash-head">
   <div>
-    <div class="eyebrow">Administrator workspace</div>
-    <h1>Administration</h1>
-    <p>System oversight, user management and accountability. Case content stays private to students and officers.</p>
+    <p class="eyebrow">Administrator workspace</p>
+    <h1>Service command view</h1>
+    <p class="muted">Oversight metrics only. Case content stays with students and officers.</p>
   </div>
-  <a class="btn light" href="{{ url_for('views.admin_user_new') }}">{{ icon('plus') }}New user</a>
+  <a class="btn" href="{{ url_for('views.admin_user_new') }}">{{ icon('plus') }}New user</a>
 </section>
 
-<div class="stats">
-  <div class="tile"><span class="tile-ico">{{ icon('users') }}</span><div><div class="num">{{ stats.students }}</div><div class="lbl">Active students</div></div></div>
-  <div class="tile"><span class="tile-ico">{{ icon('user') }}</span><div><div class="num">{{ stats.officers }}</div><div class="lbl">Active officers</div></div></div>
-  <div class="tile in-progress"><span class="tile-ico">{{ icon('folder') }}</span><div><div class="num">{{ stats.open }}</div><div class="lbl">Open cases</div></div></div>
-  <div class="tile {% if stats.unassigned %}alert{% else %}closed{% endif %}"><span class="tile-ico">{{ icon('alert') }}</span><div><div class="num">{{ stats.unassigned }}</div><div class="lbl">Unassigned</div></div></div>
+<div class="kpi-strip">
+  <a class="kpi" href="{{ url_for('views.admin_cases') }}">
+    <span class="kpi-lbl">Total cases</span><span class="kpi-num">{{ stats.total }}</span>
+    <span class="kpi-hint">View all</span>
+  </a>
+  <a class="kpi" href="{{ url_for('views.admin_cases', filter='open') }}">
+    <span class="kpi-lbl">Open</span><span class="kpi-num">{{ stats.open }}</span>
+    <span class="kpi-hint">View open</span>
+  </a>
+  <a class="kpi {% if stats.unassigned %}kpi-alert{% endif %}" href="{{ url_for('views.admin_cases', filter='unassigned') }}">
+    <span class="kpi-lbl">Unassigned</span><span class="kpi-num">{{ stats.unassigned }}</span>
+    <span class="kpi-hint">View queue</span>
+  </a>
+  <a class="kpi" href="{{ url_for('views.admin_cases', filter='closed') }}">
+    <span class="kpi-lbl">Closed</span><span class="kpi-num">{{ stats.closed }}</span>
+    <span class="kpi-hint">View closed</span>
+  </a>
+  <a class="kpi" href="{{ url_for('views.admin_users', role='student') }}">
+    <span class="kpi-lbl">Students</span><span class="kpi-num">{{ stats.students }}</span>
+    <span class="kpi-hint">View students</span>
+  </a>
+  <a class="kpi" href="{{ url_for('views.admin_users', role='officer') }}">
+    <span class="kpi-lbl">Officers</span><span class="kpi-num">{{ stats.officers }}</span>
+    <span class="kpi-hint">View officers</span>
+  </a>
 </div>
 
 {% if chain_ok %}
@@ -24,8 +44,152 @@
 <div class="chain bad">{{ icon('alert') }} Audit log integrity check FAILED. Investigate immediately.</div>
 {% endif %}
 
-<div class="card flush">
-  <h2>Cases waiting for an officer</h2>
-  {{ case_table(unassigned, show_student=True, show_officer=True) }}
+<section class="pulse-panel">
+  <div class="board-head">
+    <h2>Intake pulse</h2>
+    <span class="muted small">New cases · last 14 days · {{ pulse.total }} total</span>
+  </div>
+  <svg class="pulse-svg" viewBox="0 0 280 96" role="img" aria-label="New cases over the last 14 days">
+    {% for b in pulse.bars %}
+    <rect class="pulse-bar {% if b.peak %}peak{% endif %}" x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h if b.h > 0 else 1 }}"></rect>
+    {% endfor %}
+  </svg>
+  <div class="pulse-labels">
+    {% for b in pulse.bars %}
+    <span{% if b.peak %} class="peak"{% endif %}>{{ b.label }}</span>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="admin-rich">
+  <section class="ws-panel">
+    <div class="board-head">
+      <h2>Pipeline</h2>
+      <span class="muted small">{{ pipeline_total }} cases by status</span>
+    </div>
+    <ul class="pipe-list">
+      {% for row in pipeline %}
+      <li>
+        <div class="pipe-meta"><span>{{ row.label }}</span><b>{{ row.n }}</b></div>
+        <div class="pipe-track"><span class="pipe-fill {{ row.slug }} pipe-w-{{ row.bucket }}"></span></div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="ws-panel ring-panel">
+    <div class="board-head">
+      <h2>Closure rate</h2>
+      <span class="muted small">Open vs closed</span>
+    </div>
+    {% set open_pct = 0 if stats.total == 0 else ((stats.open / stats.total) * 100)|round %}
+    {% set closed_pct = 0 if stats.total == 0 else (100 - open_pct) %}
+    <div class="ring-wrap">
+      <svg class="ring-svg" viewBox="0 0 120 120" role="img" aria-label="Open versus closed cases">
+        <circle class="ring-track" cx="60" cy="60" r="44"></circle>
+        <circle class="ring-open" cx="60" cy="60" r="44"
+          stroke-dasharray="{{ ((open_pct / 100) * 276.46)|round(2) }} 276.46"
+          transform="rotate(-90 60 60)"></circle>
+      </svg>
+      <div class="ring-centre">
+        <b>{{ closed_pct }}%</b>
+        <span>closed</span>
+      </div>
+    </div>
+    <ul class="mix-legend">
+      <li><span class="mix-swatch in-progress"></span>Open <b>{{ stats.open }}</b></li>
+      <li><span class="mix-swatch closed"></span>Closed <b>{{ stats.closed }}</b></li>
+    </ul>
+  </section>
+
+  <section class="ws-panel">
+    <div class="board-head">
+      <h2>Security (7 days)</h2>
+      <a class="muted small" href="{{ url_for('views.admin_audit') }}">Open audit log</a>
+    </div>
+    <div class="sec-meters">
+      <div class="sec-meter">
+        <span class="sec-n">{{ security.failed_logins }}</span>
+        <span class="muted small">Failed sign-ins</span>
+        <span class="sec-gauge sec-g-{{ security.failed_logins if security.failed_logins < 8 else 8 }}"></span>
+      </div>
+      <div class="sec-meter">
+        <span class="sec-n">{{ security.locked }}</span>
+        <span class="muted small">Accounts locked</span>
+        <span class="sec-gauge sec-g-{{ security.locked if security.locked < 8 else 8 }}"></span>
+      </div>
+      <div class="sec-meter">
+        <span class="sec-n">{{ security.denied }}</span>
+        <span class="muted small">Access denied</span>
+        <span class="sec-gauge sec-g-{{ security.denied if security.denied < 8 else 8 }}"></span>
+      </div>
+      <div class="sec-meter">
+        <span class="sec-n">{{ security.uploads_rejected }}</span>
+        <span class="muted small">Uploads rejected</span>
+        <span class="sec-gauge sec-g-{{ security.uploads_rejected if security.uploads_rejected < 8 else 8 }}"></span>
+      </div>
+    </div>
+  </section>
 </div>
+
+<section class="ws-panel">
+  <div class="board-head">
+    <h2>Category mosaic</h2>
+    <span class="muted small">{{ mosaic_total }} cases across themes</span>
+  </div>
+  <div class="mosaic">
+    {% for cell in mosaic %}
+    <div class="mosaic-cell size-{{ cell.size }} {% if cell.n == 0 %}empty{% endif %}">
+      <b>{{ cell.n }}</b>
+      <span>{{ cell.name }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="ws-panel">
+  <div class="board-head">
+    <h2>Officer capacity</h2>
+    <span class="muted small">Active load on each officer</span>
+  </div>
+  {% if officers %}
+  <div class="officer-board">
+    {% for o in officers %}
+    <div class="officer-card">
+      <div class="person">{{ avatar(o.name) }}<div><b>{{ o.name }}</b><span class="muted small">{{ o.load }} open load</span></div></div>
+      <div class="pipe-track"><span class="pipe-fill awaiting-student pipe-w-{{ o.bar }}"></span></div>
+      <ul class="officer-stats">
+        <li><span>Active</span><b>{{ o.active }}</b></li>
+        <li><span>Waiting</span><b>{{ o.waiting }}</b></li>
+        <li><span>Closed</span><b>{{ o.closed }}</b></li>
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="muted">No active officers yet.</p>
+  {% endif %}
+</section>
+
+<section class="board-section">
+  <div class="board-head">
+    <h2>Queue: waiting for an officer</h2>
+    <a class="muted small" href="{{ url_for('views.admin_cases') }}">All cases</a>
+  </div>
+  {% if unassigned %}
+  <div class="admin-queue">
+    {% for c in unassigned %}
+    <a class="queue-row" href="{{ url_for('cases.detail', case_id=c['id']) }}">
+      <span class="mono ref">SC-{{ '%05d'|format(c['id']) }}</span>
+      <span class="badge cat">{{ c['category'] }}</span>
+      <span class="person">{{ avatar(c['student_name'], 'sm') }}<span>{{ c['student_name'] }}</span></span>
+      {{ status_badge(c['status']) }}
+      <span class="muted small">{{ c['submitted_at'] }} UTC</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">{{ icon('inbox') }}<b>Queue is clear</b><span>No cases waiting for assignment.</span></div>
+  {% endif %}
+</section>
 {% endblock %}

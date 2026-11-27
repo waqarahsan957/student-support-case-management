@@ -1,31 +1,79 @@
 {% extends "base.html" %}
-{% from "_macros.html" import case_table, icon %}
+{% from "_macros.html" import case_cards, status_mix, icon %}
 {% block title %}My cases{% endblock %}
 {% block content %}
-<section class="hero">
+<section class="dash-head">
   <div>
-    <div class="eyebrow">Officer workspace</div>
+    <p class="eyebrow">Officer workspace</p>
     <h1>Welcome, {{ g.user['full_name']|greeting_name }}</h1>
-    <p>Only cases assigned to you are shown. Private notes are never visible to students.</p>
+    <p class="muted">Only cases assigned to you. Private notes stay hidden from students.</p>
   </div>
 </section>
 
-<div class="stats">
-  {% set ico = {'New': 'sparkle', 'In Progress': 'clock', 'Awaiting Student': 'chat', 'Closed': 'check'} %}
-  {% for s in STATUSES %}
-  <a class="tile {{ s|slug }}" href="{{ url_for('views.officer_dashboard', status=s) }}"><span class="tile-ico">{{ icon(ico[s]) }}</span><div><div class="num">{{ counts[s] }}</div><div class="lbl">{{ s }}</div></div></a>
-  {% endfor %}
+<div class="insight-grid">
+  <div class="insight-card insight-hero {% if counts['New'] %}insight-pulse{% endif %}">
+    <p class="insight-label">Needs action</p>
+    <p class="insight-num">{{ counts['New'] + counts['In Progress'] }}</p>
+    <p class="muted small">{{ counts['New'] }} new · {{ counts['In Progress'] }} in progress</p>
+  </div>
+  <div class="insight-card">
+    <p class="insight-label">Waiting on student</p>
+    <p class="insight-num">{{ counts['Awaiting Student'] }}</p>
+    <p class="muted small">Ball is with the student</p>
+  </div>
+  <div class="insight-card">
+    <p class="insight-label">Closed</p>
+    <p class="insight-num">{{ counts['Closed'] }}</p>
+    <p class="muted small">Finished on your caseload</p>
+  </div>
+  <div class="insight-card insight-wide">
+    <div class="insight-card-head">
+      <h2>Workload mix</h2>
+      <span class="muted small">Your assigned cases by status</span>
+    </div>
+    {{ status_mix(segments, counts) }}
+  </div>
+  <div class="insight-card">
+    <div class="insight-card-head">
+      <h2>By category</h2>
+    </div>
+    {% if categories %}
+    <ul class="cat-stack">
+      {% for name, n in categories %}
+      <li>
+        <span>{{ name }}</span>
+        <span class="cat-bar-track"><span class="cat-bar-fill cat-w-{{ n if n < 8 else 8 }}"></span></span>
+        <b>{{ n }}</b>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted small">No assigned cases yet.</p>
+    {% endif %}
+  </div>
 </div>
 
-<div class="chips">
-  <a class="chip {% if not active_status %}active{% endif %}" href="{{ url_for('views.officer_dashboard') }}">All</a>
-  {% for s in statuses %}
-  <a class="chip {% if active_status == s %}active{% endif %}" href="{{ url_for('views.officer_dashboard', status=s) }}">{{ s }}</a>
-  {% endfor %}
-</div>
+{% if needs_action and not active_status %}
+<section class="spotlight">
+  <div class="spotlight-head">
+    <h2>Focus queue</h2>
+    <span class="muted small">New and in-progress cases first</span>
+  </div>
+  {{ case_cards(needs_action, show_student=True) }}
+</section>
+{% endif %}
 
-<div class="card flush">
-  <h2>Cases</h2>
-  {{ case_table(cases, show_student=True) }}
-</div>
+<section class="board-section">
+  <div class="board-head">
+    <h2>Case board</h2>
+    <span class="muted small">{% if active_status %}Filtered: {{ active_status }}{% else %}All assigned{% endif %}</span>
+  </div>
+  <div class="chips">
+    <a class="chip {% if not active_status %}active{% endif %}" href="{{ url_for('views.officer_dashboard') }}">All</a>
+    {% for s in statuses %}
+    <a class="chip {% if active_status == s %}active{% endif %}" href="{{ url_for('views.officer_dashboard', status=s) }}">{{ s }}</a>
+    {% endfor %}
+  </div>
+  {{ case_cards(cases, show_student=True) }}
+</section>
 {% endblock %}

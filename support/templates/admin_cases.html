@@ -1,8 +1,19 @@
 {% extends "base.html" %}
 {% from "_macros.html" import case_table %}
-{% block title %}All cases{% endblock %}
+{% block title %}{{ list_title }}{% endblock %}
 {% block content %}
-<div class="page-head"><div><h1>All cases</h1><p>Case details only. Open a case to assign an officer.</p></div></div>
+<div class="page-head">
+  <div>
+    <h1>{{ list_title }}</h1>
+    <p>Case details only. Open a case to assign an officer.</p>
+  </div>
+</div>
+<div class="chips">
+  <a class="chip {% if not active_filter %}active{% endif %}" href="{{ url_for('views.admin_cases') }}">All</a>
+  <a class="chip {% if active_filter == 'open' %}active{% endif %}" href="{{ url_for('views.admin_cases', filter='open') }}">Open</a>
+  <a class="chip {% if active_filter == 'unassigned' %}active{% endif %}" href="{{ url_for('views.admin_cases', filter='unassigned') }}">Unassigned</a>
+  <a class="chip {% if active_filter == 'closed' %}active{% endif %}" href="{{ url_for('views.admin_cases', filter='closed') }}">Closed</a>
+</div>
 <div class="card flush">
   <h2>{{ cases|length }} case{{ '' if cases|length == 1 else 's' }}</h2>
   {{ case_table(cases, show_student=True, show_officer=True) }}

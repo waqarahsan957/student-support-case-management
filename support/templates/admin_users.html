@@ -2,8 +2,17 @@
 {% block title %}Users{% endblock %}
 {% block content %}
 <div class="page-head">
-  <div><h1>Users</h1><p>Create accounts, disable access and reset passwords.</p></div>
+  <div>
+    <h1>{% if role_filter %}{{ role_filter|capitalize }}s{% else %}Users{% endif %}</h1>
+    <p>Create accounts, disable access and reset passwords.</p>
+  </div>
   <a class="btn" href="{{ url_for('views.admin_user_new') }}">+ New user</a>
+</div>
+<div class="chips">
+  <a class="chip {% if not role_filter %}active{% endif %}" href="{{ url_for('views.admin_users') }}">All</a>
+  <a class="chip {% if role_filter == 'student' %}active{% endif %}" href="{{ url_for('views.admin_users', role='student') }}">Students</a>
+  <a class="chip {% if role_filter == 'officer' %}active{% endif %}" href="{{ url_for('views.admin_users', role='officer') }}">Officers</a>
+  <a class="chip {% if role_filter == 'admin' %}active{% endif %}" href="{{ url_for('views.admin_users', role='admin') }}">Admins</a>
 </div>
 <div class="card flush">
   <div class="table-scroll">

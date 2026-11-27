@@ -1,25 +1,87 @@
 {% extends "base.html" %}
-{% from "_macros.html" import case_table, icon %}
+{% from "_macros.html" import case_cards, status_mix, icon %}
 {% block title %}My requests{% endblock %}
 {% block content %}
-<section class="hero">
+<section class="dash-head">
   <div>
-    <div class="eyebrow">Student workspace</div>
+    <p class="eyebrow">Student workspace</p>
     <h1>Welcome, {{ g.user['full_name']|greeting_name }}</h1>
-    <p>Track your requests and talk to your support officer. Only you and your assigned officer can see your case.</p>
+    <p class="muted">Your requests stay private to you and your assigned officer.</p>
   </div>
-  <a class="btn light" href="{{ url_for('views.new_case') }}">{{ icon('plus') }}New request</a>
+  <a class="btn" href="{{ url_for('views.new_case') }}">{{ icon('plus') }}New request</a>
 </section>
 
-<div class="stats">
-  {% set ico = {'New': 'sparkle', 'In Progress': 'clock', 'Awaiting Student': 'chat', 'Closed': 'check'} %}
-  {% for s in STATUSES %}
-  <div class="tile {{ s|slug }}"><span class="tile-ico">{{ icon(ico[s]) }}</span><div><div class="num">{{ counts[s] }}</div><div class="lbl">{{ s }}</div></div></div>
-  {% endfor %}
+<div class="insight-grid">
+  <a class="insight-card insight-hero" href="{{ url_for('views.student_dashboard') }}">
+    <p class="insight-label">Open requests</p>
+    <p class="insight-num">{{ open_n }}</p>
+    <p class="muted small">{{ counts['Closed'] }} closed · {{ total }} total</p>
+  </a>
+  <a class="insight-card {% if counts['Awaiting Student'] %}insight-pulse{% endif %} {% if active_filter == 'awaiting' %}insight-on{% endif %}"
+     href="{{ url_for('views.student_dashboard', filter='awaiting') }}">
+    <p class="insight-label">Waiting on you</p>
+    <p class="insight-num">{{ counts['Awaiting Student'] }}</p>
+    <p class="muted small">Officer asked for a reply or update · click to view</p>
+  </a>
+  <a class="insight-card {% if unassigned_n %}insight-pulse{% endif %} {% if active_filter == 'unassigned' %}insight-on{% endif %}"
+     href="{{ url_for('views.student_dashboard', filter='unassigned') }}">
+    <p class="insight-label">Unassigned</p>
+    <p class="insight-num">{{ unassigned_n }}</p>
+    <p class="muted small">Still waiting for an officer · click to view</p>
+  </a>
+  <div class="insight-card insight-wide">
+    <div class="insight-card-head">
+      <h2>Status mix</h2>
+      <span class="muted small">How your cases are spread</span>
+    </div>
+    {{ status_mix(segments, counts) }}
+  </div>
+  <div class="insight-card">
+    <div class="insight-card-head">
+      <h2>By category</h2>
+    </div>
+    {% if categories %}
+    <ul class="cat-stack">
+      {% for name, n in categories %}
+      <li>
+        <span>{{ name }}</span>
+        <span class="cat-bar-track"><span class="cat-bar-fill cat-w-{{ n if n < 8 else 8 }}"></span></span>
+        <b>{{ n }}</b>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted small">Submit a request to see categories here.</p>
+    {% endif %}
+  </div>
 </div>
 
-<div class="card flush">
-  <h2>All my requests</h2>
-  {{ case_table(cases, show_officer=True) }}
-</div>
+{% if awaiting and not active_filter %}
+<section class="spotlight">
+  <div class="spotlight-head">
+    <h2>Needs your reply</h2>
+    <span class="muted small">These cases are waiting on you</span>
+  </div>
+  {{ case_cards(awaiting, show_officer=True) }}
+</section>
+{% endif %}
+
+<section class="board-section" id="requests">
+  <div class="board-head">
+    <h2>
+      {% if active_filter == 'unassigned' %}Unassigned requests
+      {% elif active_filter == 'awaiting' %}Waiting on you
+      {% else %}My all requests{% endif %}
+    </h2>
+    <span class="muted small">
+      {{ cases|length }} shown
+      {% if active_filter %}
+        · <a href="{{ url_for('views.student_dashboard') }}">Show all</a>
+      {% else %}
+        · {{ total }} total
+      {% endif %}
+    </span>
+  </div>
+  {{ case_cards(cases, show_officer=True) }}
+</section>
 {% endblock %}

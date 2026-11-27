@@ -8,10 +8,12 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
 </head>
-<body class="{% if g.user %}has-shell{% endif %}">
+<body class="{% if g.user %}has-shell{% if g.user['role'] != 'admin' %} shell-flat{% endif %}{% endif %}">
 {% if g.user %}
 {% set role = g.user['role'] %}
 {% set ep = request.endpoint or '' %}
+{% if role == 'admin' %}
+{# Admin keeps the full sidebar: many destinations. #}
 <div class="shell">
   <aside class="side">
     <a class="brand" href="{{ url_for('index') }}">
@@ -19,18 +21,11 @@
       <span class="brand-text">Student Support<small>Service Portal</small></span>
     </a>
     <nav class="menu" aria-label="Main">
-      <div class="menu-label">{{ role|capitalize }} workspace</div>
-      {% if role == 'student' %}
-        <a class="{{ 'on' if ep == 'views.student_dashboard' }}" href="{{ url_for('views.student_dashboard') }}">{{ icon('inbox') }}My requests</a>
-        <a class="{{ 'on' if ep == 'views.new_case' }}" href="{{ url_for('views.new_case') }}">{{ icon('plus') }}New request</a>
-      {% elif role == 'officer' %}
-        <a class="{{ 'on' if ep == 'views.officer_dashboard' }}" href="{{ url_for('views.officer_dashboard') }}">{{ icon('inbox') }}My cases</a>
-      {% else %}
-        <a class="{{ 'on' if ep == 'views.admin_dashboard' }}" href="{{ url_for('views.admin_dashboard') }}">{{ icon('grid') }}Overview</a>
-        <a class="{{ 'on' if ep == 'views.admin_cases' }}" href="{{ url_for('views.admin_cases') }}">{{ icon('folder') }}All cases</a>
-        <a class="{{ 'on' if ep.startswith('views.admin_user') }}" href="{{ url_for('views.admin_users') }}">{{ icon('users') }}Users</a>
-        <a class="{{ 'on' if ep == 'views.admin_audit' }}" href="{{ url_for('views.admin_audit') }}">{{ icon('shield') }}Audit log</a>
-      {% endif %}
+      <div class="menu-label">Admin workspace</div>
+      <a class="{{ 'on' if ep == 'views.admin_dashboard' }}" href="{{ url_for('views.admin_dashboard') }}">{{ icon('grid') }}Overview</a>
+      <a class="{{ 'on' if ep == 'views.admin_cases' }}" href="{{ url_for('views.admin_cases') }}">{{ icon('folder') }}All cases</a>
+      <a class="{{ 'on' if ep.startswith('views.admin_user') }}" href="{{ url_for('views.admin_users') }}">{{ icon('users') }}Users</a>
+      <a class="{{ 'on' if ep == 'views.admin_audit' }}" href="{{ url_for('views.admin_audit') }}">{{ icon('shield') }}Audit log</a>
       <div class="menu-label">Account</div>
       <a class="{{ 'on' if ep == 'views.profile' }}" href="{{ url_for('views.profile') }}">{{ icon('user') }}My profile</a>
       <a class="{{ 'on' if ep == 'auth.change_password' }}" href="{{ url_for('auth.change_password') }}">{{ icon('key') }}Password</a>
@@ -39,10 +34,43 @@
       <div class="secure-pill">{{ icon('lock') }}<span>Secure session<small>All access is logged</small></span></div>
     </div>
   </aside>
-
   <div class="content">
     <header class="topbar">
       <div class="crumb"><span class="crumb-root">Student Support</span><span class="sep">/</span><b>{{ self.title() }}</b></div>
+      <details class="usermenu">
+        <summary>
+          {{ avatar(g.user['full_name']) }}
+          <span class="um-text"><b>{{ g.user['full_name'] }}</b><small>Admin</small></span>
+        </summary>
+        <div class="um-pop">
+          <div class="um-head">{{ avatar(g.user['full_name'], 'lg') }}<div><b>{{ g.user['full_name'] }}</b><small>{{ g.user['username'] }}</small></div></div>
+          <a href="{{ url_for('views.profile') }}">{{ icon('user') }}My profile</a>
+          <a href="{{ url_for('auth.change_password') }}">{{ icon('key') }}Change password</a>
+          <form method="post" action="{{ url_for('auth.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">{{ icon('logout') }}Log out</button>
+          </form>
+        </div>
+      </details>
+    </header>
+    <main class="page">
+{% else %}
+{# Student and officer: slim top bar only (few destinations). #}
+<div class="shell shell-flat">
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="brand appbar-brand" href="{{ url_for('index') }}">
+        <img class="brand-logo" src="{{ url_for('static', filename='logo.svg') }}" alt="" width="34" height="34">
+        <span class="brand-text">Student Support<small>Service Portal</small></span>
+      </a>
+      <nav class="appnav" aria-label="Main">
+        {% if role == 'student' %}
+          <a class="{{ 'on' if ep == 'views.student_dashboard' }}" href="{{ url_for('views.student_dashboard') }}">{{ icon('inbox') }}My requests</a>
+          <a class="{{ 'on' if ep == 'views.new_case' }}" href="{{ url_for('views.new_case') }}">{{ icon('plus') }}New request</a>
+        {% else %}
+          <a class="{{ 'on' if ep == 'views.officer_dashboard' }}" href="{{ url_for('views.officer_dashboard') }}">{{ icon('inbox') }}My cases</a>
+        {% endif %}
+      </nav>
       <details class="usermenu">
         <summary>
           {{ avatar(g.user['full_name']) }}
@@ -58,8 +86,11 @@
           </form>
         </div>
       </details>
-    </header>
-    <main class="page">
+    </div>
+    <div class="login-accent-bar" aria-hidden="true"></div>
+  </header>
+  <main class="page page-flat">
+{% endif %}
 {% else %}
 <main class="page solo">
 {% endif %}
@@ -68,9 +99,12 @@
   {% endwith %}
   {% block content %}{% endblock %}
 </main>
-{% if g.user %}
+{% if g.user and g.user['role'] == 'admin' %}
     <footer>Confidential · Access is logged · Student Support Service</footer>
   </div>
+</div>
+{% elif g.user %}
+  <footer>Confidential · Access is logged · Student Support Service</footer>
 </div>
 {% endif %}
 </body>
