@@ -1,8 +1,12 @@
 """Audit trail tests (STRIDE: Repudiation, Tampering)."""
 import sqlite3
 
+import pytest
+
 from support import audit
 from support.db import get_db
+
+pytestmark = pytest.mark.integration
 
 
 def _open_audit_file_as_attacker(app):

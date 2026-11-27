@@ -16,7 +16,7 @@ The Student Support Service currently handles sensitive requests (wellbeing, fin
 ## Quick start
 
 ```bash
-pip install -r requirements.txt     # installs Flask (+ pytest)
+pip install -r requirements.txt     # installs Flask, cryptography and pytest
 python seed.py                      # creates demo users - PASSWORDS ARE PRINTED ONCE, copy them
 python app.py                       # open http://127.0.0.1:5000
 ```
@@ -24,8 +24,13 @@ python app.py                       # open http://127.0.0.1:5000
 Run the tests:
 
 ```bash
-python -m pytest -v                 # 60 tests, all should pass
+python -m pytest -v                 # all 130 tests, all should pass
+python -m pytest -m unit            # 34 unit tests: single functions, no server or database
+python -m pytest -m integration     # 94 integration tests: Flask test client + real SQLite
+python -m pytest -m e2e             # 2 end-to-end tests: real HTTP server, full case journey
 ```
+
+GitHub Actions (`.github/workflows/tests.yml`) runs all three levels on Python 3.11 and 3.12 for every push and pull request.
 
 Start again from scratch: `python seed.py --reset`
 
@@ -42,7 +47,7 @@ Start again from scratch: `python seed.py --reset`
 | Two separate databases: `support.db` (case data) and `audit.db` (append-only audit trail, edits and deletes blocked by triggers) | `support/db.py` |
 | Parameterised SQL + CHECK constraints | `support/db.py` |
 | Dashboards, user management, audit page | `support/views.py` |
-| 94 automated tests | `tests/` |
+| 130 automated tests at three levels (unit, integration, end-to-end), run by GitHub Actions on every push | `tests/`, `.github/workflows/tests.yml` |
 | Full report (requirements, STRIDE, ethics, risk) | `docs/Security_Report.docx` |
 
 ## Project layout

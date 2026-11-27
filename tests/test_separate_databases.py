@@ -3,11 +3,13 @@
 import os
 import sqlite3
 
-import pytest
 from cryptography.fernet import Fernet
+import pytest
 
 from support import audit, create_app
 from support.db import get_db, utcnow
+
+pytestmark = pytest.mark.integration
 
 
 def _tables(path):

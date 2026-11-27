@@ -2,8 +2,13 @@
 import io
 import os
 
+import pytest
+
 from support import crypto
 from support.db import get_db
+
+pytestmark = pytest.mark.integration
+
 
 PDF = b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\n%%EOF"
 
