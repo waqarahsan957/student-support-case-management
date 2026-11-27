@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="980" viewBox="0 0 1440 980">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1f2933" stroke-width="1.4"/></marker><marker id="diamond" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="14" markerHeight="10" orient="auto-start-reverse"><path d="M1,5 L7,1 L13,5 L7,9 z" fill="#1f2933"/></marker></defs>
+<rect width="1440" height="980" fill="#ffffff"/>
+<text x="28" y="40" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" font-style="normal" text-anchor="start" fill="#1f2933">UML sequence diagram: a student submits a support request</text>
+<rect x="22" y="80" width="156" height="50" rx="4" fill="#eef1f4" stroke="#495663" stroke-width="1.5"/>
+<text x="100" y="101" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">Student</text>
+<text x="100" y="119" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#52606d">(browser)</text>
+<path d="M100,130 L100,910" fill="none" stroke="#52606d" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="198" y="80" width="156" height="50" rx="4" fill="#e7efff" stroke="#495663" stroke-width="1.5"/>
+<text x="276" y="101" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">Flask route</text>
+<text x="276" y="119" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#52606d">views.new_case</text>
+<path d="M276,130 L276,910" fill="none" stroke="#52606d" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="374" y="80" width="156" height="50" rx="4" fill="#e7efff" stroke="#495663" stroke-width="1.5"/>
+<text x="452" y="101" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">security.py</text>
+<text x="452" y="119" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#52606d">CSRF + validation</text>
+<path d="M452,130 L452,910" fill="none" stroke="#52606d" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="550" y="80" width="156" height="50" rx="4" fill="#e7efff" stroke="#495663" stroke-width="1.5"/>
+<text x="628" y="101" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">auth.py</text>
+<text x="628" y="119" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#52606d">login + role check</text>
+<path d="M628,130 L628,910" fill="none" stroke="#52606d" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="726" y="80" width="156" height="50" rx="4" fill="#e7efff" stroke="#495663" stroke-width="1.5"/>
+<text x="804" y="101" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">crypto.py</text>
+<text x="804" y="119" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="normal" text-anchor="middle" fill="#52606d">Fernet</text>
+<path d="M804,130 L804,910" fill="none" stroke="#52606d" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="902" y="80" width="156" height="50" rx="4" fill="#fff3df" stroke="#495663" stroke-width="1.5"/>
+<text x="980" y="110" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">support.db</text>
+<path d="M980,130 L980,910" fill="none" stroke="#52606d" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="1078" y="80" width="156" height="50" rx="4" fill="#e7efff" stroke="#495663" stroke-width="1.5"/>
+<text x="1156" y="110" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">audit.py</text>
+<path d="M1156,130 L1156,910" fill="none" stroke="#52606d" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="1254" y="80" width="156" height="50" rx="4" fill="#fff3df" stroke="#495663" stroke-width="1.5"/>
+<text x="1332" y="110" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" font-style="normal" text-anchor="middle" fill="#1f2933">audit.db</text>
+<path d="M1332,130 L1332,910" fill="none" stroke="#52606d" stroke-width="1.2" stroke-dasharray="5 5"/>
+<path d="M100,180 L269,180" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="110.0" y="160" width="263.4" height="17" fill="#ffffff"/>
+<text x="114" y="172" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">POST /student/new  (form + csrf_token)</text>
+<path d="M283,220 L452,220" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="293.0" y="200" width="310.4" height="17" fill="#ffffff"/>
+<text x="297" y="212" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">csrf_protect(): compare token (constant time)</text>
+<rect x="40" y="238" width="492" height="56" rx="2" fill="none" stroke="#c92a2a" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="44.0" y="242.5" width="194.8" height="16.5" fill="#ffffff"/>
+<text x="48" y="254" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="700" font-style="normal" text-anchor="start" fill="#c92a2a">alt  [token missing or wrong]</text>
+<path d="M452,278 L100,278" fill="none" stroke="#c92a2a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<rect x="110.0" y="258" width="209.6" height="17" fill="#ffffff"/>
+<text x="114" y="270" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#c92a2a">400 Bad Request, nothing saved</text>
+<path d="M452,332 L283,332" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<rect x="293.0" y="312" width="81.9" height="17" fill="#ffffff"/>
+<text x="297" y="324" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">token valid</text>
+<path d="M283,372 L628,372" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="293.0" y="352" width="276.8" height="17" fill="#ffffff"/>
+<text x="297" y="364" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">login_required, role_required("student")</text>
+<path d="M628,412 L283,412" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<rect x="293.0" y="392" width="276.8" height="17" fill="#ffffff"/>
+<text x="297" y="404" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">allowed (else 403 + ACCESS_DENIED audit)</text>
+<path d="M283,452 L452,452" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="293.0" y="432" width="169.3" height="17" fill="#ffffff"/>
+<text x="297" y="444" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">validate_case_form(form)</text>
+<path d="M452,492 L283,492" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<rect x="293.0" y="472" width="357.4" height="17" fill="#ffffff"/>
+<text x="297" y="484" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">clean data or errors (errors: 400, form shown again)</text>
+<path d="M283,532 L804,532" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="293.0" y="512" width="330.6" height="17" fill="#ffffff"/>
+<text x="297" y="524" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">encrypt_text(subject), encrypt_text(description)</text>
+<path d="M804,572 L283,572" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<rect x="293.0" y="552" width="162.6" height="17" fill="#ffffff"/>
+<text x="297" y="564" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">ciphertext (AES + HMAC)</text>
+<path d="M283,612 L980,612" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="293.0" y="592" width="377.6" height="17" fill="#ffffff"/>
+<text x="297" y="604" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">INSERT INTO cases ... VALUES (?, ?, ...)  parameterised</text>
+<path d="M980,652 L283,652" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<rect x="293.0" y="632" width="81.9" height="17" fill="#ffffff"/>
+<text x="297" y="644" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">new case id</text>
+<path d="M283,692 L1156,692" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="293.0" y="672" width="236.5" height="17" fill="#ffffff"/>
+<text x="297" y="684" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">audit.log("CASE_CREATED", case id)</text>
+<path d="M1156,732 L1332,732" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="1166.0" y="712" width="142.4" height="17" fill="#ffffff"/>
+<text x="1170" y="724" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">read last entry_hash</text>
+<path d="M1332,772 L1156,772" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<rect x="1166.0" y="752" width="68.5" height="17" fill="#ffffff"/>
+<text x="1170" y="764" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">prev_hash</text>
+<path d="M1156,812 L1332,812" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="1166.0" y="792" width="189.4" height="17" fill="#ffffff"/>
+<text x="1170" y="804" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">INSERT new hash-chained row</text>
+<rect x="910" y="830" width="492" height="44" rx="2" fill="#f4fbf5" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="1156.0" y="857" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" font-style="normal" text-anchor="middle" fill="#2b8a3e">COMMIT: support.db and audit.db saved together (attached databases)</text>
+<path d="M269,908 L100,908" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<rect x="110.0" y="888" width="182.7" height="17" fill="#ffffff"/>
+<text x="114" y="900" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">302 redirect to /case/&lt;id&gt;</text>
+<rect x="269" y="170" width="14" height="746" fill="#e7efff" stroke="#3456c9" stroke-width="1.5"/>
+<text x="114" y="172" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#1f2933">POST /student/new  (form + csrf_token)</text>
+<text x="48" y="254" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="700" font-style="normal" text-anchor="start" fill="#c92a2a">alt  [token missing or wrong]</text>
+<text x="114" y="270" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#c92a2a">400 Bad Request, nothing saved</text>
+<text x="114" y="900" font-family="Noto Sans, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" font-style="normal" text-anchor="start" fill="#52606d">302 redirect to /case/&lt;id&gt;</text>
+</svg>
