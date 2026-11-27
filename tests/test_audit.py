@@ -111,3 +111,30 @@ def test_no_route_exists_to_edit_or_delete_audit_rows(app):
     assert rules == ["/admin/audit"]
     methods = [r.methods for r in app.url_map.iter_rules() if r.rule == "/admin/audit"][0]
     assert "POST" not in methods and "DELETE" not in methods
+
+
+def test_concurrent_audit_writes_keep_the_chain_intact(app):
+    """Several requests logging at the same moment (as with a multi-worker or
+    threaded server) must not read the same previous hash and fork the chain."""
+    import threading
+
+    errors = []
+
+    def worker(n):
+        try:
+            with app.app_context():
+                for i in range(10):
+                    audit.log("CONCURRENT_TEST", "thread", n, f"i={i}")
+        except Exception as exc:          # pragma: no cover - reported below
+            errors.append(exc)
+
+    threads = [threading.Thread(target=worker, args=(n,)) for n in range(8)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert not errors
+    with app.app_context():
+        ok, count, bad = audit.verify_chain()
+    assert count == 80
+    assert ok, f"chain forked at row {bad}"
