@@ -33,9 +33,9 @@ Next time, only `source .venv/bin/activate` (Windows: `.venv\Scripts\activate`) 
 Run the tests:
 
 ```bash
-python -m pytest -v                 # all 136 tests, all should pass
+python -m pytest -v                 # all 137 tests, all should pass
 python -m pytest -m unit            # 34 unit tests: single functions, no server or database
-python -m pytest -m integration     # 100 integration tests: Flask test client + real SQLite
+python -m pytest -m integration     # 101 integration tests: Flask test client + real SQLite
 python -m pytest -m e2e             # 2 end-to-end tests: real HTTP server, full case journey
 ```
 
@@ -56,7 +56,7 @@ Start again from scratch: `python seed.py --reset`
 | Two separate databases: `support.db` (case data) and `audit.db` (append-only audit trail, edits and deletes blocked by triggers) | `support/db.py` |
 | Parameterised SQL + CHECK constraints | `support/db.py` |
 | Dashboards, user management, audit page | `support/views.py` |
-| 136 automated tests at three levels (unit, integration, end-to-end), run by GitHub Actions on every pull request | `tests/`, `.github/workflows/tests.yml` |
+| 137 automated tests at three levels (unit, integration, end-to-end), run by GitHub Actions on every pull request | `tests/`, `.github/workflows/tests.yml` |
 | Full report (requirements, STRIDE, ethics, risk) | `docs/Security_Report.docx` |
 
 ## Project layout
