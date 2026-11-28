@@ -1,10 +1,8 @@
 # AI use statement
 
-> **Before submitting:** check every line is true, complete the evidence appendix, then delete this note.
-
 **Module:** COM7033 Secure Software Development, Assessment 1 (Software Artefact)
 **Student:** Waqar Ahsan  **Student ID:** 2413684
-**Date:** 27 November 2026
+**Date:** 28 November 2026
 
 ## Statement
 
@@ -36,13 +34,20 @@ I used Claude Code to:
 - prepare the Git commands and commit messages, which I reviewed and ran myself;
 - draft an ethical reflection, which I replaced with my own text.
 
+### Report strengthening (committed on 28 November 2026)
+
+I used Claude Code to:
+
+- add explanatory comments to `support/stats.py` and `support/views.py`, and find and fix a case where the administrator's case list showed case subjects;
+- write the stakeholder, data storage and scalability, traceability, ethical requirements and security library sections of the report.
+
 ## What I did myself
 
 - Drafted the first version of the project and developed its architecture.
 - Researched the design patterns, architecture, colour scheme, design and UI/UX.
 - Came up with the idea and design for the new interface and user experience, and used AI (Cursor) to help rewrite the existing HTML and CSS into the current design.
 - Checked each change, ran the application and tried every role (student, officer, administrator).
-- Ran the full test suite (136 tests pass) and checked the GitHub Actions results.
+- Ran the full test suite (137 tests pass) and checked the GitHub Actions results.
 - Created the GitHub repository, made every commit, pushed each feature branch and merged each pull request myself.
 - Took all screenshots used in the report.
 - Wrote the ethical reflection (report section 5.6) myself.
@@ -50,7 +55,7 @@ I used Claude Code to:
 
 ## How I checked the AI output
 
-- Ran all 136 automated tests (34 unit, 100 integration, 2 end-to-end); all pass locally and in GitHub Actions.
+- Ran all 137 automated tests (34 unit, 101 integration, 2 end-to-end); all pass locally and in GitHub Actions.
 - Ran the application and used each role to confirm the features shown in the screenshots.
 - Reviewed the report against the code and the assessment brief.
 

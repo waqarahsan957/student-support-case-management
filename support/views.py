@@ -1,4 +1,11 @@
-"""Dashboards for each role, new-case form, and admin pages (users, cases, audit)."""
+"""Dashboards for each role, new-case form, and admin pages (users, cases, audit).
+
+Every route is protected twice: login_required (signed in) and role_required
+(right role), both checked on the server. Lists are built from LIST_SQL with
+? placeholders only; filters from the URL are compared with a fixed whitelist
+and never pasted into SQL. Case text is decrypted only for students and
+officers, never for administrators.
+"""
 from flask import (
     Blueprint, abort, flash, g, redirect, render_template, request, url_for,
 )
@@ -11,6 +18,8 @@ from .db import get_db, utcnow
 
 bp = Blueprint("views", __name__)
 
+# One query shape for every case list: the case plus the student and (optional)
+# officer names. Callers add a WHERE clause with ? parameters.
 LIST_SQL = """
     SELECT c.id, c.category, c.subject, c.status, c.is_archived, c.submitted_at, c.updated_at,
            c.assigned_officer_id, s.full_name AS student_name, s.student_id AS student_number,
@@ -21,12 +30,21 @@ LIST_SQL = """
 """
 
 
-def _list_rows(sql, params=()):
-    """Run a case list query and decrypt the subject for display."""
-    return crypto.decrypt_rows(get_db().execute(sql, params).fetchall(), ("subject",))
+def _list_rows(sql, params=(), with_subject=True):
+    """Run a case list query and return the rows as dicts.
+
+    The subject is encrypted case content. It is decrypted only for students
+    and officers; administrator lists pass with_subject=False, so the subject
+    is never decrypted for them at all and is replaced by None (least privilege).
+    """
+    rows = get_db().execute(sql, params).fetchall()
+    if with_subject:
+        return crypto.decrypt_rows(rows, ("subject",))
+    return [dict(r, subject=None) for r in rows]
 
 
 def _status_counts(rows):
+    """Count cases per status, always including every status (zero if none)."""
     counts = {s: 0 for s in STATUSES}
     for r in rows:
         counts[r["status"]] += 1
@@ -34,6 +52,7 @@ def _status_counts(rows):
 
 
 def _category_counts(rows):
+    """(category, count) pairs for the categories that have at least one case."""
     counts = {c: 0 for c in CATEGORIES}
     for r in rows:
         if r["category"] in counts:
@@ -84,6 +103,7 @@ ROLE_ABILITIES = {
 @bp.route("/profile")
 @login_required
 def profile():
+    """Profile page for every role, listing what that role is allowed to do."""
     return render_template("profile.html", abilities=ROLE_ABILITIES[g.user["role"]])
 
 
@@ -92,6 +112,7 @@ def profile():
 @login_required
 @role_required("student")
 def student_dashboard():
+    """Student home: only the student's own cases, with counts and optional filters."""
     rows = _list_rows(LIST_SQL + " WHERE c.student_user_id = ? ORDER BY c.updated_at DESC",
                       (g.user["id"],))
     counts = _status_counts(rows)
@@ -127,6 +148,7 @@ def student_dashboard():
 @login_required
 @role_required("student")
 def new_case():
+    """Show the new-request form; on POST validate it, encrypt the text and save the case as New."""
     form = {}
     if request.method == "POST":
         errors, form = security.validate_case_form(request.form)
@@ -153,6 +175,7 @@ def new_case():
 @login_required
 @role_required("officer")
 def officer_dashboard():
+    """Officer home: only cases assigned to this officer, optionally filtered by status."""
     status = request.args.get("status", "")
     sql = LIST_SQL + " WHERE c.assigned_officer_id = ?"
     params = [g.user["id"]]
@@ -184,9 +207,11 @@ def officer_dashboard():
 @login_required
 @role_required("admin")
 def admin_dashboard():
+    """Admin overview: counts, charts, workload and security events, never case content."""
+    # Oldest unassigned cases first: the admin's assignment queue (no subjects).
     recent = _list_rows(
         LIST_SQL + " WHERE c.assigned_officer_id IS NULL AND c.status != 'Closed' "
-        "ORDER BY c.submitted_at ASC LIMIT 10")
+        "ORDER BY c.submitted_at ASC LIMIT 10", with_subject=False)
     ok, chain_rows, _bad = audit.verify_chain()
     pipeline, pipeline_total = overview_stats.status_pipeline()
     mosaic, mosaic_total = overview_stats.category_mosaic()
@@ -210,6 +235,7 @@ def admin_dashboard():
 @login_required
 @role_required("admin")
 def admin_cases():
+    """All cases for the administrator as metadata only (reference, category, status, people)."""
     # Whitelist filters only (never put raw user text into SQL).
     active_filter = request.args.get("filter", "")
     sql = LIST_SQL
@@ -226,7 +252,7 @@ def admin_cases():
         title = "Unassigned cases"
     else:
         active_filter = ""
-    rows = _list_rows(sql + " ORDER BY c.updated_at DESC", params)
+    rows = _list_rows(sql + " ORDER BY c.updated_at DESC", params, with_subject=False)
     return render_template(
         "admin_cases.html", cases=rows, active_filter=active_filter, list_title=title,
     )
@@ -236,6 +262,7 @@ def admin_cases():
 @login_required
 @role_required("admin")
 def admin_users():
+    """List user accounts, optionally filtered by a whitelisted role."""
     role_filter = request.args.get("role", "")
     if role_filter not in ("student", "officer", "admin"):
         role_filter = ""
@@ -254,6 +281,7 @@ def admin_users():
 @login_required
 @role_required("admin")
 def admin_user_new():
+    """Create an account with a one-time random password that must be changed at first sign-in."""
     form = {}
     if request.method == "POST":
         errors, form = security.validate_new_user(request.form)
@@ -281,6 +309,7 @@ def admin_user_new():
 
 
 def _target_user(user_id):
+    """Load the user an admin action is about, or 404 if it does not exist."""
     user = get_db().execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
     if user is None:
         abort(404)
@@ -291,6 +320,7 @@ def _target_user(user_id):
 @login_required
 @role_required("admin")
 def admin_user_toggle(user_id):
+    """Disable or re-enable an account; disabling signs the user out everywhere at once."""
     user = _target_user(user_id)
     if user["id"] == g.user["id"]:
         flash("You cannot disable your own account.", "error")
@@ -308,6 +338,7 @@ def admin_user_toggle(user_id):
 @login_required
 @role_required("admin")
 def admin_user_reset(user_id):
+    """Reset a password: new one-time password, lock-out cleared, all sessions ended."""
     user = _target_user(user_id)
     temp = security.generate_password()
     get_db().execute(
@@ -322,6 +353,7 @@ def admin_user_reset(user_id):
 @login_required
 @role_required("admin")
 def admin_audit():
+    """Read-only audit log, 50 rows per page, with the hash-chain integrity result."""
     try:
         page = max(1, int(request.args.get("page", "1")))
     except ValueError:
