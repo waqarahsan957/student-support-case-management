@@ -207,3 +207,15 @@ def test_profile_page_requires_login_and_shows_own_details(app, make_client, hel
     assert r.status_code == 200
     assert b"student1" in r.data
     assert b"Submit and track your own support requests" in r.data
+
+
+def test_admin_case_list_and_dashboard_never_show_case_subjects(app, make_client, helpers):
+    """The subject is encrypted case content, so the admin's lists must show the
+    case reference instead (least privilege, SR8)."""
+    case_id = helpers.make_case(app, subject="PRIVATE-SUBJECT-TEXT")
+    admin = make_client()
+    helpers.login(admin, "admin1")
+    for url in ("/admin/cases", "/admin/cases?filter=unassigned", "/admin/"):
+        page = admin.get(url).get_data(as_text=True)
+        assert "PRIVATE-SUBJECT-TEXT" not in page, url
+    assert f"SC-{case_id:05d}" in admin.get("/admin/cases").get_data(as_text=True)

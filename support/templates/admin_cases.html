@@ -16,6 +16,6 @@
 </div>
 <div class="card flush">
   <h2>{{ cases|length }} case{{ '' if cases|length == 1 else 's' }}</h2>
-  {{ case_table(cases, show_student=True, show_officer=True) }}
+  {{ case_table(cases, show_student=True, show_officer=True, show_subject=False) }}
 </div>
 {% endblock %}

@@ -1,12 +1,12 @@
 {% macro status_badge(status) %}<span class="badge {{ status|slug }}">{{ status }}</span>{% endmacro %}
 
-{% macro case_table(cases, show_student=False, show_officer=False) %}
+{% macro case_table(cases, show_student=False, show_officer=False, show_subject=True) %}
 {% if cases %}
 <div class="table-scroll">
 <table>
   <thead>
     <tr>
-      <th>Ref</th><th>Subject</th><th>Category</th>
+      <th>Ref</th>{% if show_subject %}<th>Subject</th>{% endif %}<th>Category</th>
       {% if show_student %}<th>Student</th>{% endif %}
       {% if show_officer %}<th>Officer</th>{% endif %}
       <th>Status</th><th>Updated (UTC)</th>
@@ -16,9 +16,9 @@
   {% for c in cases %}
     <tr>
       <td class="mono"><a href="{{ url_for('cases.detail', case_id=c['id']) }}">SC-{{ '%05d'|format(c['id']) }}</a></td>
-      <td><a href="{{ url_for('cases.detail', case_id=c['id']) }}">{{ c['subject'] }}</a>
-          {% if c['is_archived'] %} <span class="badge arch">Archived</span>{% endif %}</td>
-      <td><span class="badge cat">{{ c['category'] }}</span></td>
+      {% if show_subject %}<td><a href="{{ url_for('cases.detail', case_id=c['id']) }}">{{ c['subject'] }}</a>
+          {% if c['is_archived'] %} <span class="badge arch">Archived</span>{% endif %}</td>{% endif %}
+      <td><span class="badge cat">{{ c['category'] }}</span>{% if not show_subject and c['is_archived'] %} <span class="badge arch">Archived</span>{% endif %}</td>
       {% if show_student %}<td><div class="person">{{ avatar(c['student_name'], 'sm') }}<div>{{ c['student_name'] }}<br><span class="muted small mono">{{ c['student_number'] }}</span></div></div></td>{% endif %}
       {% if show_officer %}<td>{% if c['officer_name'] %}<div class="person">{{ avatar(c['officer_name'], 'sm') }}<div>{{ c['officer_name'] }}</div></div>{% else %}<span class="badge off">Unassigned</span>{% endif %}</td>{% endif %}
       <td>{{ status_badge(c['status']) }}</td>
