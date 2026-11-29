@@ -15,22 +15,73 @@ The Student Support Service currently handles sensitive requests (wellbeing, fin
 
 ## Quick start
 
-Requires Python 3.11 or newer.
+Requires Python 3.11 or newer. Open a terminal (Command Prompt on Windows, Terminal on Linux) inside the project folder, then follow the steps for your system.
+
+> **Note:** on Windows the command is `python`. On Linux (Ubuntu) the command is `python3`.
+
+### Step 1: Install Python (skip if you already have it)
+
+Check first:
+
+- Windows: `python --version`
+- Linux (Ubuntu): `python3 --version`
+
+If you see `Python 3.11` or higher, go to Step 2. If not:
+
+**Windows**
+
+1. Download the latest Python 3 installer from [python.org/downloads](https://www.python.org/downloads/).
+2. Run it and **tick "Add python.exe to PATH"** on the first screen, then click "Install Now".
+3. Close and reopen Command Prompt, then run `python --version` again.
+
+**Linux (Ubuntu)**
 
 ```bash
-git clone https://github.com/waqarahsan957/student-support-case-management.git
-cd student-support-case-management
-python -m venv .venv                # create a virtual environment (once)
-source .venv/bin/activate           # Windows: .venv\Scripts\activate
-pip install -r requirements.txt     # installs Flask, cryptography and pytest
-python -m pytest -q                 # all tests should pass
-python seed.py                      # demo users and sample cases - PASSWORDS ARE PRINTED ONCE, copy them
-python app.py                       # open http://127.0.0.1:5000
+sudo apt update
+sudo apt install python3 python3-venv python3-pip
+python3 --version
 ```
 
-Next time, only `source .venv/bin/activate` (Windows: `.venv\Scripts\activate`) and `python app.py` are needed.
+Ubuntu 24.04 or newer ships a suitable Python. On older releases (for example 22.04, which has Python 3.10), install Python 3.11 or newer first.
 
-Run the tests:
+### Step 2: Set up and run the app
+
+**Windows (Command Prompt)**
+
+```bat
+REM create a virtual environment (once)
+python -m venv .venv
+REM turn it on
+.venv\Scripts\activate
+REM install Flask, cryptography and pytest
+pip install -r requirements.txt
+REM run the tests, all should pass
+python -m pytest -q
+REM demo users and sample cases - PASSWORDS ARE PRINTED ONCE, copy them
+python seed.py
+REM start the app, then open http://127.0.0.1:5000
+python app.py
+```
+
+If you use PowerShell and activation is blocked, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then `.venv\Scripts\Activate.ps1`.
+
+**Linux (Ubuntu)**
+
+```bash
+python3 -m venv .venv               # create a virtual environment (once)
+source .venv/bin/activate           # turn it on
+pip install -r requirements.txt     # installs Flask, cryptography and pytest
+python3 -m pytest -q                # all tests should pass
+python3 seed.py                     # demo users and sample cases - PASSWORDS ARE PRINTED ONCE, copy them
+python3 app.py                      # open http://127.0.0.1:5000
+```
+
+Next time, only activate the environment and start the app:
+
+- Windows: `.venv\Scripts\activate` then `python app.py`
+- Linux: `source .venv/bin/activate` then `python3 app.py`
+
+Run the tests (on Linux, write `python3` instead of `python`):
 
 ```bash
 python -m pytest -v                 # all 137 tests, all should pass
@@ -41,7 +92,7 @@ python -m pytest -m e2e             # 2 end-to-end tests: real HTTP server, full
 
 GitHub Actions (`.github/workflows/tests.yml`) runs all three levels on Python 3.11 and 3.12 for every pull request and every merge into main.
 
-Start again from scratch: `python seed.py --reset`
+Start again from scratch: `python seed.py --reset` (Linux: `python3 seed.py --reset`)
 
 ## Security features (and where to find them)
 
